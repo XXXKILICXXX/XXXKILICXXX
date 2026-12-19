@@ -1,13 +1,17 @@
 # Move this file to `.github/workflows/update-profile.yml` after granting the `workflow` OAuth scope:
-#   gh auth refresh -s workflow
-# Optional: Add a secret named `PROFILE_STATS_TOKEN` (fine-grained PAT with read-only metadata)
-# to include private repository counts and contributions in automated updates.
+#   gh auth refresh -h github.com -s workflow
+# Optional: Add a repository secret named `PROFILE_STATS_TOKEN` (fine-grained PAT with read-only
+# metadata + contents) so scheduled runs also include private repo counts and byte-weighted languages.
 
 name: Refresh Profile Telemetry
 
 on:
   schedule:
-    - cron: "0 4 * * *"
+    - cron: "0 */6 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
   workflow_dispatch:
 
 permissions:
@@ -36,7 +40,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add assets/
-            git commit -m "chore(telemetry): refresh profile SVGs"
+            git commit -m "chore(telemetry): refresh live profile SVGs"
             git push
           else
             echo "No asset changes detected."

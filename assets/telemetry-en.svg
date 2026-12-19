@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="1000" height="320" role="img" aria-label="Live GitHub Telemetry and Byte-Weighted Language Distribution">
+  <title>Live GitHub Telemetry and Byte-Weighted Language Distribution</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+    
+  </style>
+  <defs>
+    <linearGradient id="tel-bg-en" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#131A26"/>
+      <stop offset="100%" stop-color="#0E131C"/>
+    </linearGradient>
+    <linearGradient id="pulse-bar-grad-en" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F0CA78"/>
+      <stop offset="100%" stop-color="#B3842B"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="999" height="319" rx="16" fill="url(#tel-bg-en)" stroke="#253145" stroke-width="1.2"/>
+
+  <text x="28" y="30" class="mono" font-size="10.8" font-weight="600" letter-spacing="0.13em" fill="#E0B45A">03 / LIVE TELEMETRY</text>
+  <text x="972" y="30" text-anchor="end" class="mono" font-size="10" letter-spacing="0.10em" fill="#7E8B9E">GITHUB GRAPHQL SYNC · 2026-12-19</text>
+  <line x1="28" y1="45" x2="972" y2="45" stroke="#253145" stroke-width="1"/>
+
+  
+  <g>
+    <rect x="28" y="60" width="224" height="76" rx="12" fill="#17202E" stroke="#253145" stroke-width="1.1"/>
+    <text x="48" y="81" class="mono" font-size="8.8" letter-spacing="0.12em" fill="#7E8B9E">REPOSITORIES</text>
+    <text x="48" y="110" font-size="28" font-weight="700" letter-spacing="-0.02em" fill="#F6F8FA">10</text>
+    <text x="48" y="126" class="mono" font-size="8.8" letter-spacing="0.04em" fill="#B6C2D2">Total Owned</text>
+  </g>
+  <g>
+    <rect x="268" y="60" width="224" height="76" rx="12" fill="#17202E" stroke="#253145" stroke-width="1.1"/>
+    <text x="288" y="81" class="mono" font-size="8.8" letter-spacing="0.12em" fill="#7E8B9E">CONTRIBUTIONS</text>
+    <text x="288" y="110" font-size="28" font-weight="700" letter-spacing="-0.02em" fill="#F6F8FA">24+</text>
+    <text x="288" y="126" class="mono" font-size="8.8" letter-spacing="0.04em" fill="#B6C2D2">Last 12 Months</text>
+  </g>
+  <g>
+    <rect x="508" y="60" width="224" height="76" rx="12" fill="#17202E" stroke="#253145" stroke-width="1.1"/>
+    <text x="528" y="81" class="mono" font-size="8.8" letter-spacing="0.12em" fill="#7E8B9E">ACTIVE LANGUAGES</text>
+    <text x="528" y="110" font-size="28" font-weight="700" letter-spacing="-0.02em" fill="#F6F8FA">08</text>
+    <text x="528" y="126" class="mono" font-size="8.8" letter-spacing="0.04em" fill="#B6C2D2">Byte-Weighted</text>
+  </g>
+  <g>
+    <rect x="748" y="60" width="224" height="76" rx="12" fill="#17202E" stroke="#253145" stroke-width="1.1"/>
+    <text x="768" y="81" class="mono" font-size="8.8" letter-spacing="0.12em" fill="#7E8B9E">MEMBER SINCE</text>
+    <text x="768" y="110" font-size="28" font-weight="700" letter-spacing="-0.02em" fill="#F6F8FA">2023</text>
+    <text x="768" y="126" class="mono" font-size="8.8" letter-spacing="0.04em" fill="#B6C2D2">Turkey · UTC+3</text>
+  </g>
+
+  <!-- Left panel: Byte-Weighted Language Distribution -->
+  <rect x="28" y="150" width="464" height="152" rx="12" fill="#17202E" stroke="#253145" stroke-width="1.1"/>
+  <text x="48" y="170" class="mono" font-size="8.8" font-weight="600" letter-spacing="0.12em" fill="#7E8B9E">LANGUAGE DISTRIBUTION</text>
+  <text x="472" y="170" text-anchor="end" class="mono" font-size="8.8" letter-spacing="0.10em" fill="#E0B45A">BYTE-WEIGHTED</text>
+  <rect x="48" y="180" width="248" height="9" rx="2.5" fill="#E0B45A"/><rect x="299" y="180" width="56" height="9" rx="2.5" fill="#7FB0E3"/><rect x="358" y="180" width="51" height="9" rx="2.5" fill="#D9826C"/><rect x="412" y="180" width="37" height="9" rx="2.5" fill="#A896DB"/><rect x="452" y="180" width="20" height="9" rx="2.5" fill="#5EC49D"/>
+  
+  <g>
+    <rect x="48" y="202" width="8" height="8" rx="2" fill="#E0B45A"/>
+    <text x="64" y="209.6" font-size="11.2" font-weight="500" fill="#F6F8FA">TypeScript</text>
+    <rect x="156" y="203.5" width="260" height="6" rx="3" fill="#1E2736"/>
+    <rect x="156" y="203.5" width="260" height="6" rx="3" fill="#E0B45A" opacity="0.95"/>
+    <text x="472" y="209.6" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#B6C2D2">59.9%</text>
+  </g>
+  <g>
+    <rect x="48" y="222" width="8" height="8" rx="2" fill="#7FB0E3"/>
+    <text x="64" y="229.6" font-size="11.2" font-weight="500" fill="#F6F8FA">JavaScript</text>
+    <rect x="156" y="223.5" width="260" height="6" rx="3" fill="#1E2736"/>
+    <rect x="156" y="223.5" width="58" height="6" rx="3" fill="#7FB0E3" opacity="0.95"/>
+    <text x="472" y="229.6" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#B6C2D2">13.4%</text>
+  </g>
+  <g>
+    <rect x="48" y="242" width="8" height="8" rx="2" fill="#D9826C"/>
+    <text x="64" y="249.6" font-size="11.2" font-weight="500" fill="#F6F8FA">HTML / CSS</text>
+    <rect x="156" y="243.5" width="260" height="6" rx="3" fill="#1E2736"/>
+    <rect x="156" y="243.5" width="54" height="6" rx="3" fill="#D9826C" opacity="0.95"/>
+    <text x="472" y="249.6" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#B6C2D2">12.4%</text>
+  </g>
+  <g>
+    <rect x="48" y="262" width="8" height="8" rx="2" fill="#A896DB"/>
+    <text x="64" y="269.6" font-size="11.2" font-weight="500" fill="#F6F8FA">C#</text>
+    <rect x="156" y="263.5" width="260" height="6" rx="3" fill="#1E2736"/>
+    <rect x="156" y="263.5" width="39" height="6" rx="3" fill="#A896DB" opacity="0.95"/>
+    <text x="472" y="269.6" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#B6C2D2">9.0%</text>
+  </g>
+  <g>
+    <rect x="48" y="282" width="8" height="8" rx="2" fill="#5EC49D"/>
+    <text x="64" y="289.6" font-size="11.2" font-weight="500" fill="#F6F8FA">Python</text>
+    <rect x="156" y="283.5" width="260" height="6" rx="3" fill="#1E2736"/>
+    <rect x="156" y="283.5" width="20" height="6" rx="3" fill="#5EC49D" opacity="0.95"/>
+    <text x="472" y="289.6" text-anchor="end" class="mono" font-size="10.2" font-weight="600" fill="#B6C2D2">4.7%</text>
+  </g>
+
+  <!-- Right panel: 52-Week Activity Pulse -->
+  <rect x="508" y="150" width="464" height="152" rx="12" fill="#17202E" stroke="#253145" stroke-width="1.1"/>
+  <text x="528" y="170" class="mono" font-size="8.8" font-weight="600" letter-spacing="0.12em" fill="#7E8B9E">52-WEEK ACTIVITY PULSE</text>
+  <text x="952" y="170" text-anchor="end" class="mono" font-size="8.8" letter-spacing="0.08em" fill="#B6C2D2">PEAK 12/WK · 5 ACTIVE</text>
+
+  <line x1="528" y1="194" x2="952" y2="194" stroke="#232E40" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="528" y1="224" x2="952" y2="224" stroke="#232E40" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="528" y1="254" x2="952" y2="254" stroke="#232E40" stroke-width="1" stroke-dasharray="3 4"/>
+
+  <rect x="528.0" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="536.2" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="544.3" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="552.5" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="560.6" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="568.8" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="576.9" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="585.1" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="593.2" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="601.4" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="609.5" y="261" width="5.3" height="13" rx="1.6" fill="url(#pulse-bar-grad-en)" opacity="0.65"/><rect x="617.7" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="625.8" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="634.0" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="642.2" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="650.3" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="658.5" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="666.6" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="674.8" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="682.9" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="691.1" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="699.2" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="707.4" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="715.5" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="723.7" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="731.8" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="740.0" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="748.2" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="756.3" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="764.5" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="772.6" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="780.8" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="788.9" y="264" width="5.3" height="10" rx="1.6" fill="url(#pulse-bar-grad-en)" opacity="0.61"/><rect x="797.1" y="221" width="5.3" height="53" rx="1.6" fill="url(#pulse-bar-grad-en)" opacity="0.86"/><rect x="805.2" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="813.4" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="821.5" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="829.7" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="837.8" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="846.0" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="854.2" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="862.3" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="870.5" y="264" width="5.3" height="10" rx="1.6" fill="url(#pulse-bar-grad-en)" opacity="0.61"/><rect x="878.6" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="886.8" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="894.9" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="903.1" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="911.2" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="919.4" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="927.5" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="935.7" y="270" width="5.3" height="4" rx="1.2" fill="#1E2736"/><rect x="943.8" y="194" width="5.3" height="80" rx="1.6" fill="url(#pulse-bar-grad-en)" opacity="1.00"/>
+
+  <text x="528" y="291" class="mono" font-size="8.2" letter-spacing="0.10em" fill="#7E8B9E">52 WEEKS AGO</text>
+  <text x="952" y="291" text-anchor="end" class="mono" font-size="8.2" letter-spacing="0.10em" fill="#7E8B9E">TODAY</text>
+</svg>

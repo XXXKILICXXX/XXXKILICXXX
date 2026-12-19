@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 248" width="1000" height="248" role="img" aria-label="Mimari ve Teknoloji Yığını">
+  <title>Mimari ve Teknoloji Yığını</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+    
+  </style>
+  <defs>
+    <linearGradient id="stack-bg-tr" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#131A26"/>
+      <stop offset="100%" stop-color="#0E131C"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="999" height="247" rx="16" fill="url(#stack-bg-tr)" stroke="#253145" stroke-width="1.2"/>
+
+  <text x="28" y="30" class="mono" font-size="10.8" font-weight="600" letter-spacing="0.13em" fill="#E0B45A">04 / MİMARİ &amp; TEKNOLOJİ YIĞINI</text>
+  <text x="972" y="30" text-anchor="end" class="mono" font-size="10" letter-spacing="0.11em" fill="#7E8B9E">KATMANLARA GÖRE ARAÇLAR</text>
+  <line x1="28" y1="45" x2="972" y2="45" stroke="#253145" stroke-width="1"/>
+
+  
+  <g>
+    
+    <text x="28" y="75" class="mono" font-size="10.0" font-weight="700" letter-spacing="0.10em" fill="#E0B45A">01 <tspan fill="#F6F8FA">ARAYÜZ</tspan></text>
+    <line x1="28" y1="86" x2="56" y2="86" stroke="#E0B45A" stroke-width="1.6" opacity="0.72"/>
+    
+      <rect x="28" y="107" width="4.5" height="4.5" rx="1" fill="#E0B45A" opacity="0.88"/>
+      <text x="42" y="112.5" font-size="13.2" font-weight="400" fill="#B6C2D2">TypeScript</text>
+      <rect x="28" y="132" width="4.5" height="4.5" rx="1" fill="#E0B45A" opacity="0.88"/>
+      <text x="42" y="137.5" font-size="13.2" font-weight="400" fill="#B6C2D2">Next.js 15</text>
+      <rect x="28" y="157" width="4.5" height="4.5" rx="1" fill="#E0B45A" opacity="0.88"/>
+      <text x="42" y="162.5" font-size="13.2" font-weight="400" fill="#B6C2D2">React 19</text>
+      <rect x="28" y="182" width="4.5" height="4.5" rx="1" fill="#E0B45A" opacity="0.88"/>
+      <text x="42" y="187.5" font-size="13.2" font-weight="400" fill="#B6C2D2">Tailwind CSS</text>
+      <rect x="28" y="207" width="4.5" height="4.5" rx="1" fill="#E0B45A" opacity="0.88"/>
+      <text x="42" y="212.5" font-size="13.2" font-weight="400" fill="#B6C2D2">Framer Motion</text>
+  </g>
+  <g>
+    <line x1="264" y1="62" x2="264" y2="222" stroke="#253145" stroke-width="1"/>
+    <text x="286" y="75" class="mono" font-size="10.0" font-weight="700" letter-spacing="0.10em" fill="#E0B45A">02 <tspan fill="#F6F8FA">BACKEND &amp; VERİ</tspan></text>
+    <line x1="286" y1="86" x2="314" y2="86" stroke="#E0B45A" stroke-width="1.6" opacity="0.72"/>
+    
+      <rect x="286" y="107" width="4.5" height="4.5" rx="1" fill="#E0B45A" opacity="0.88"/>
+      <text x="300" y="112.5" font-size="13.2" font-weight="400" fill="#B6C2D2">Node.js</text>
+      <rect x="286" y="132" width="4.5" height="4.5" rx="1" fill="#E0B45A" opacity="0.88"/>
+      <text x="300" y="137.5" font-size="13.2" font-weight="400" fill="#B6C2D2">Python</text>
+      <rect x="286" y="157" width="4.5" height="4.5" rx="1" fill="#E0B45A" opacity="0.88"/>
+      <text x="300" y="162.5" font-size="13.2" font-weight="400" fill="#B6C2D2">PostgreSQL</text>
+      <rect x="286" y="182" width="4.5" height="4.5" rx="1" fill="#E0B45A" opacity="0.88"/>
+      <text x="300" y="187.5" font-size="13.2" font-weight="400" fill="#B6C2D2">Supabase</text>
+      <rect x="286" y="207" width="4.5" height="4.5" rx="1" fill="#E0B45A" opacity="0.88"/>
+      <text x="300" y="212.5" font-size="13.2" font-weight="400" fill="#B6C2D2">REST / GraphQL</text>
+  </g>
+  <g>
+    <line x1="500" y1="62" x2="500" y2="222" stroke="#253145" stroke-width="1"/>
+    <text x="522" y="75" class="mono" font-size="10.0" font-weight="700" letter-spacing="0.10em" fill="#E0B45A">03 <tspan fill="#F6F8FA">MASAÜSTÜ &amp; YEREL</tspan></text>
+    <line x1="522" y1="86" x2="550" y2="86" stroke="#E0B45A" stroke-width="1.6" opacity="0.72"/>
+    
+      <rect x="522" y="107" width="4.5" height="4.5" rx="1" fill="#E0B45A" opacity="0.88"/>
+      <text x="536" y="112.5" font-size="13.2" font-weight="400" fill="#B6C2D2">Electron</text>
+      <rect x="522" y="132" width="4.5" height="4.5" rx="1" fill="#E0B45A" opacity="0.88"/>
+      <text x="536" y="137.5" font-size="13.2" font-weight="400" fill="#B6C2D2">C# / .NET</text>
+      <rect x="522" y="157" width="4.5" height="4.5" rx="1" fill="#E0B45A" opacity="0.88"/>
+      <text x="536" y="162.5" font-size="13.2" font-weight="400" fill="#B6C2D2">Windows Araçları</text>
+      <rect x="522" y="182" width="4.5" height="4.5" rx="1" fill="#E0B45A" opacity="0.88"/>
+      <text x="536" y="187.5" font-size="13.2" font-weight="400" fill="#B6C2D2">Unity Eklentileri</text>
+      <rect x="522" y="207" width="4.5" height="4.5" rx="1" fill="#E0B45A" opacity="0.88"/>
+      <text x="536" y="212.5" font-size="13.2" font-weight="400" fill="#B6C2D2">PowerShell</text>
+  </g>
+  <g>
+    <line x1="736" y1="62" x2="736" y2="222" stroke="#253145" stroke-width="1"/>
+    <text x="758" y="75" class="mono" font-size="10.0" font-weight="700" letter-spacing="0.10em" fill="#E0B45A">04 <tspan fill="#F6F8FA">OTOMASYON &amp; AI</tspan></text>
+    <line x1="758" y1="86" x2="786" y2="86" stroke="#E0B45A" stroke-width="1.6" opacity="0.72"/>
+    
+      <rect x="758" y="107" width="4.5" height="4.5" rx="1" fill="#E0B45A" opacity="0.88"/>
+      <text x="772" y="112.5" font-size="13.2" font-weight="400" fill="#B6C2D2">MCP Sunucuları</text>
+      <rect x="758" y="132" width="4.5" height="4.5" rx="1" fill="#E0B45A" opacity="0.88"/>
+      <text x="772" y="137.5" font-size="13.2" font-weight="400" fill="#B6C2D2">VS Code Eklentileri</text>
+      <rect x="758" y="157" width="4.5" height="4.5" rx="1" fill="#E0B45A" opacity="0.88"/>
+      <text x="772" y="162.5" font-size="13.2" font-weight="400" fill="#B6C2D2">Git &amp; GitHub CLI</text>
+      <rect x="758" y="182" width="4.5" height="4.5" rx="1" fill="#E0B45A" opacity="0.88"/>
+      <text x="772" y="187.5" font-size="13.2" font-weight="400" fill="#B6C2D2">LLM API Entegrasyonu</text>
+      <rect x="758" y="207" width="4.5" height="4.5" rx="1" fill="#E0B45A" opacity="0.88"/>
+      <text x="772" y="212.5" font-size="13.2" font-weight="400" fill="#B6C2D2">GitHub Actions</text>
+  </g>
+</svg>
