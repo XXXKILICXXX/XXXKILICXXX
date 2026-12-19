@@ -9,10 +9,10 @@
 <a href="#section-about"><img alt="Stationary 3D architectural monolith showcase with atmospheric animations" src="./assets/banner.svg" width="100%"></a>
 
 <p align="center">
-  <a href="#section-about"><img alt="01 About and AI Workflow" src="./assets/dock-01.svg" width="24%"></a>
-  <a href="#section-build"><img alt="02 What I Build" src="./assets/dock-02.svg" width="24%"></a>
-  <a href="#section-telemetry"><img alt="03 Live Telemetry" src="./assets/dock-03.svg" width="24%"></a>
-  <a href="#section-stack"><img alt="04 Tech Stack" src="./assets/dock-04.svg" width="24%"></a>
+  <a href="#section-about"><img alt="02 About and AI Workflow" src="./assets/dock-01.svg" width="24%"></a>
+  <a href="#section-build"><img alt="03 What I Build" src="./assets/dock-02.svg" width="24%"></a>
+  <a href="#section-telemetry"><img alt="04 Live Telemetry" src="./assets/dock-03.svg" width="24%"></a>
+  <a href="#section-stack"><img alt="05 Tech Stack" src="./assets/dock-04.svg" width="24%"></a>
 </p>
 
 <a id="section-about"></a>
