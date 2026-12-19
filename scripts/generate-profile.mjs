@@ -444,24 +444,25 @@ function renderBanner(jpgPath, avatarDataUri) {
   const buf = fs.readFileSync(jpgPath);
   const dataUri = `data:image/jpeg;base64,${buf.toString("base64")}`;
 
-  // Crown medallion avatar (100% bolted inside center tall monolith face — ZERO drift)
+  // Crown medallion avatar (seated cleanly ON TOP of center tall cube's flat top face with contact shadow)
   const ccx = 498;
-  const ccy = 158;
-  const cr = 21;
+  const ccy = 102;
+  const cr = 19;
   const crownInner = avatarDataUri
-    ? `<image href="${avatarDataUri}" x="${ccx - 18.5}" y="${ccy - 18.5}" width="37" height="37" preserveAspectRatio="xMidYMid slice" clip-path="url(#crown-clip)"/>`
-    : `<circle cx="${ccx}" cy="${ccy}" r="10" fill="${T.accent}" opacity="0.45"/>`;
+    ? `<image href="${avatarDataUri}" x="${ccx - 17}" y="${ccy - 17}" width="34" height="34" preserveAspectRatio="xMidYMid slice" clip-path="url(#crown-clip)"/>`
+    : `<circle cx="${ccx}" cy="${ccy}" r="9" fill="${T.accent}" opacity="0.45"/>`;
 
   const sideMedallions = [
-    { cx: 352, cy: 174, r: 16, ringR: 21, iconScale: 0.72, icon: "web", label: "WEB", labelY: 207, pillW: 44, pulseDur: "4.4s", rotFrom: 0, rotTo: 360, rotDur: "16s" },
-    { cx: 688, cy: 198, r: 16, ringR: 21, iconScale: 0.70, icon: "systems", label: "SYSTEMS", labelY: 231, pillW: 60, pulseDur: "4.8s", rotFrom: 360, rotTo: 0, rotDur: "15s" },
-    { cx: 594, cy: 210, r: 15, ringR: 19, iconScale: 0.66, icon: "ai", label: "AI · CLI", labelY: 241, pillW: 54, pulseDur: "3.8s", rotFrom: 0, rotTo: 360, rotDur: "13s" },
+    { cx: 340, cy: 136, r: 15, ringR: 20, shadowY: 159, shadowRx: 16, shadowRy: 3.8, iconScale: 0.68, icon: "web", label: "WEB", labelY: 169.5, pillW: 44, pulseDur: "4.4s", rotFrom: 0, rotTo: 360, rotDur: "16s" },
+    { cx: 602, cy: 178, r: 14.5, ringR: 19, shadowY: 200, shadowRx: 15, shadowRy: 3.5, iconScale: 0.64, icon: "ai", label: "AI · CLI", labelY: 210.5, pillW: 54, pulseDur: "3.8s", rotFrom: 0, rotTo: 360, rotDur: "13s" },
+    { cx: 714, cy: 164, r: 15, ringR: 20, shadowY: 187, shadowRx: 16, shadowRy: 3.8, iconScale: 0.66, icon: "systems", label: "SYSTEMS", labelY: 197.5, pillW: 60, pulseDur: "4.8s", rotFrom: 360, rotTo: 0, rotDur: "15s" },
   ];
 
   const sideMarkup = sideMedallions
     .map(
       (m) => `
     <g>
+      <ellipse cx="${m.cx}" cy="${m.shadowY}" rx="${m.shadowRx}" ry="${m.shadowRy}" fill="rgba(0,0,0,0.55)"/>
       <circle cx="${m.cx}" cy="${m.cy}" r="${m.ringR + 6}" fill="url(#medallion-glow)">
         <animate attributeName="opacity" values="0.45;0.95;0.45" dur="${m.pulseDur}" repeatCount="indefinite"/>
       </circle>
@@ -472,8 +473,8 @@ function renderBanner(jpgPath, avatarDataUri) {
       <g transform="translate(${m.cx}, ${m.cy}) scale(${m.iconScale}) translate(${-m.cx}, ${-m.cy})">
         ${medallionIcon(m.icon, m.cx, m.cy, T.accentBright)}
       </g>
-      <rect x="${m.cx - m.pillW / 2}" y="${m.labelY - 10}" width="${m.pillW}" height="14" rx="4" fill="rgba(10,14,22,0.92)" stroke="rgba(224,180,90,0.42)" stroke-width="0.9"/>
-      <text x="${m.cx}" y="${m.labelY}" text-anchor="middle" class="mono" font-size="7.3" font-weight="700" letter-spacing="0.10em" fill="${T.text}">${esc(m.label)}</text>
+      <rect x="${m.cx - m.pillW / 2}" y="${m.labelY - 9.5}" width="${m.pillW}" height="13.5" rx="4" fill="rgba(10,14,22,0.92)" stroke="rgba(224,180,90,0.42)" stroke-width="0.9"/>
+      <text x="${m.cx}" y="${m.labelY}" text-anchor="middle" class="mono" font-size="7.2" font-weight="700" letter-spacing="0.10em" fill="${T.text}">${esc(m.label)}</text>
     </g>`,
     )
     .join("");
@@ -512,7 +513,7 @@ function renderBanner(jpgPath, avatarDataUri) {
       <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16"/>
     </clipPath>
     <clipPath id="crown-clip">
-      <circle cx="${ccx}" cy="${ccy}" r="18.5"/>
+      <circle cx="${ccx}" cy="${ccy}" r="17"/>
     </clipPath>
     <radialGradient id="medallion-glow" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="${T.accent}" stop-opacity="0.38"/>
@@ -565,19 +566,20 @@ function renderBanner(jpgPath, avatarDataUri) {
     <!-- Rising golden light motes -->
     ${motesMarkup}
 
-    <!-- Locked circular medallions (ZERO position drift — orbital rings rotate + halos breathe) -->
+    <!-- Locked circular medallions seated cleanly on top of each cube with contact shadow -->
     <g>
-      <circle cx="${ccx}" cy="${ccy}" r="33" fill="url(#medallion-glow)">
+      <ellipse cx="${ccx}" cy="129" rx="20" ry="4.5" fill="rgba(0,0,0,0.58)"/>
+      <circle cx="${ccx}" cy="${ccy}" r="31" fill="url(#medallion-glow)">
         <animate attributeName="opacity" values="0.55;1;0.55" dur="4s" repeatCount="indefinite"/>
       </circle>
-      <circle cx="${ccx}" cy="${ccy}" r="26" fill="none" stroke="${T.accent}" stroke-width="1.25" stroke-dasharray="3 5.5" opacity="0.88">
+      <circle cx="${ccx}" cy="${ccy}" r="24" fill="none" stroke="${T.accent}" stroke-width="1.25" stroke-dasharray="3 5.5" opacity="0.88">
         <animateTransform attributeName="transform" type="rotate" from="0 ${ccx} ${ccy}" to="360 ${ccx} ${ccy}" dur="14s" repeatCount="indefinite"/>
       </circle>
       <circle cx="${ccx}" cy="${ccy}" r="${cr}" fill="${T.medallionBg}" stroke="${T.accentBorder}" stroke-width="1.5"/>
       ${crownInner}
-      <circle cx="${ccx}" cy="${ccy}" r="18.5" fill="none" stroke="${T.accentBright}" stroke-width="1.0" opacity="0.82"/>
-      <rect x="${ccx - 23}" y="187" width="46" height="14" rx="4" fill="rgba(10,14,22,0.92)" stroke="rgba(224,180,90,0.44)" stroke-width="0.9"/>
-      <text x="${ccx}" y="197" text-anchor="middle" class="mono" font-size="7.3" font-weight="700" letter-spacing="0.11em" fill="${T.accentBright}">CORE</text>
+      <circle cx="${ccx}" cy="${ccy}" r="17" fill="none" stroke="${T.accentBright}" stroke-width="1.0" opacity="0.82"/>
+      <rect x="475" y="132" width="46" height="13.5" rx="4" fill="rgba(10,14,22,0.92)" stroke="rgba(224,180,90,0.44)" stroke-width="0.9"/>
+      <text x="${ccx}" y="141.5" text-anchor="middle" class="mono" font-size="7.2" font-weight="700" letter-spacing="0.11em" fill="${T.accentBright}">CORE</text>
     </g>
 
     ${sideMarkup}
