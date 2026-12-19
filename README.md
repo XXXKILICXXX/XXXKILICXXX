@@ -1,7 +1,9 @@
 <a id="top"></a>
 <a href="#top"><img alt="Welcome to XXXKILICXXX's GitHub Profile" src="./assets/hero.svg" width="100%"></a>
 
-> Writing software since 2022 from Turkey — building full-stack web platforms, local-first desktop software, and automated developer tooling, actively powered by modern AI &amp; agentic development workflows.
+> **Welcome to my GitHub profile.** I am an independent software developer based in Turkey, building software since 2022. I design and develop full-stack web platforms, fast local-first desktop applications, and automated developer tools.
+>
+> I actively use modern artificial intelligence tools and agent-based workflows in my daily development process to design cleaner architectures, ship faster, and automate repetitive tasks. Most of my active projects live in private repositories, while this profile highlights my focus areas, live GitHub activity, and technology stack.
 
 <a href="#about"><img alt="Animated 3D architectural monolith showcase with circular medallions" src="./assets/banner.svg" width="100%"></a>
 

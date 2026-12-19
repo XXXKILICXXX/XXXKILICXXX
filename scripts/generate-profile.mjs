@@ -444,51 +444,78 @@ function renderBanner(jpgPath, avatarDataUri) {
   const buf = fs.readFileSync(jpgPath);
   const dataUri = `data:image/jpeg;base64,${buf.toString("base64")}`;
 
-  // Crown medallion avatar (seated strictly inside center tall monolith face, locked to scene transform)
+  // Crown medallion avatar (100% bolted inside center tall monolith face — ZERO drift)
   const ccx = 498;
-  const ccy = 150;
-  const cr = 20;
+  const ccy = 158;
+  const cr = 21;
   const crownInner = avatarDataUri
-    ? `<image href="${avatarDataUri}" x="${ccx - 18}" y="${ccy - 18}" width="36" height="36" preserveAspectRatio="xMidYMid slice" clip-path="url(#crown-clip)"/>`
+    ? `<image href="${avatarDataUri}" x="${ccx - 18.5}" y="${ccy - 18.5}" width="37" height="37" preserveAspectRatio="xMidYMid slice" clip-path="url(#crown-clip)"/>`
     : `<circle cx="${ccx}" cy="${ccy}" r="10" fill="${T.accent}" opacity="0.45"/>`;
 
   const sideMedallions = [
-    { cx: 348, cy: 175, r: 16, ringR: 21, iconScale: 0.72, icon: "web", label: "WEB", labelY: 207, pillW: 44, floatVals: "0 0; 0 -2.5; 0 0", floatDur: "4.8s", rotFrom: 0, rotTo: 360, rotDur: "16s" },
-    { cx: 688, cy: 196, r: 16, ringR: 21, iconScale: 0.70, icon: "systems", label: "SYSTEMS", labelY: 228, pillW: 60, floatVals: "0 0; 0 2.5; 0 0", floatDur: "4.6s", rotFrom: 360, rotTo: 0, rotDur: "15s" },
-    { cx: 596, cy: 208, r: 15, ringR: 19, iconScale: 0.66, icon: "ai", label: "AI · CLI", labelY: 238, pillW: 54, floatVals: "0 0; 0 -2; 0 0", floatDur: "3.9s", rotFrom: 0, rotTo: 360, rotDur: "13s" },
+    { cx: 352, cy: 174, r: 16, ringR: 21, iconScale: 0.72, icon: "web", label: "WEB", labelY: 207, pillW: 44, pulseDur: "4.4s", rotFrom: 0, rotTo: 360, rotDur: "16s" },
+    { cx: 688, cy: 198, r: 16, ringR: 21, iconScale: 0.70, icon: "systems", label: "SYSTEMS", labelY: 231, pillW: 60, pulseDur: "4.8s", rotFrom: 360, rotTo: 0, rotDur: "15s" },
+    { cx: 594, cy: 210, r: 15, ringR: 19, iconScale: 0.66, icon: "ai", label: "AI · CLI", labelY: 241, pillW: 54, pulseDur: "3.8s", rotFrom: 0, rotTo: 360, rotDur: "13s" },
   ];
 
   const sideMarkup = sideMedallions
     .map(
       (m) => `
-      <g>
-        <animateTransform attributeName="transform" type="translate" values="${m.floatVals}" dur="${m.floatDur}" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>
-        <circle cx="${m.cx}" cy="${m.cy}" r="${m.ringR + 5}" fill="url(#medallion-glow)">
-          <animate attributeName="opacity" values="0.5;0.95;0.5" dur="${m.floatDur}" repeatCount="indefinite"/>
-        </circle>
-        <circle cx="${m.cx}" cy="${m.cy}" r="${m.ringR}" fill="none" stroke="${T.accent}" stroke-width="1.1" stroke-dasharray="2.5 5" opacity="0.78">
-          <animateTransform attributeName="transform" type="rotate" from="${m.rotFrom} ${m.cx} ${m.cy}" to="${m.rotTo} ${m.cx} ${m.cy}" dur="${m.rotDur}" repeatCount="indefinite"/>
-        </circle>
-        <circle cx="${m.cx}" cy="${m.cy}" r="${m.r}" fill="${T.medallionBg}" stroke="${T.accentBorder}" stroke-width="1.3"/>
-        <g transform="translate(${m.cx}, ${m.cy}) scale(${m.iconScale}) translate(${-m.cx}, ${-m.cy})">
-          ${medallionIcon(m.icon, m.cx, m.cy, T.accentBright)}
-        </g>
-        <rect x="${m.cx - m.pillW / 2}" y="${m.labelY - 10}" width="${m.pillW}" height="14" rx="4" fill="rgba(10,14,22,0.92)" stroke="rgba(224,180,90,0.40)" stroke-width="0.9"/>
-        <text x="${m.cx}" y="${m.labelY}" text-anchor="middle" class="mono" font-size="7.3" font-weight="700" letter-spacing="0.10em" fill="${T.text}">${esc(m.label)}</text>
-      </g>`,
+    <g>
+      <circle cx="${m.cx}" cy="${m.cy}" r="${m.ringR + 6}" fill="url(#medallion-glow)">
+        <animate attributeName="opacity" values="0.45;0.95;0.45" dur="${m.pulseDur}" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="${m.cx}" cy="${m.cy}" r="${m.ringR}" fill="none" stroke="${T.accent}" stroke-width="1.15" stroke-dasharray="2.5 5" opacity="0.82">
+        <animateTransform attributeName="transform" type="rotate" from="${m.rotFrom} ${m.cx} ${m.cy}" to="${m.rotTo} ${m.cx} ${m.cy}" dur="${m.rotDur}" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="${m.cx}" cy="${m.cy}" r="${m.r}" fill="${T.medallionBg}" stroke="${T.accentBorder}" stroke-width="1.35"/>
+      <g transform="translate(${m.cx}, ${m.cy}) scale(${m.iconScale}) translate(${-m.cx}, ${-m.cy})">
+        ${medallionIcon(m.icon, m.cx, m.cy, T.accentBright)}
+      </g>
+      <rect x="${m.cx - m.pillW / 2}" y="${m.labelY - 10}" width="${m.pillW}" height="14" rx="4" fill="rgba(10,14,22,0.92)" stroke="rgba(224,180,90,0.42)" stroke-width="0.9"/>
+      <text x="${m.cx}" y="${m.labelY}" text-anchor="middle" class="mono" font-size="7.3" font-weight="700" letter-spacing="0.10em" fill="${T.text}">${esc(m.label)}</text>
+    </g>`,
     )
     .join("");
 
-  return `${svgHeader(W, H, "Animated 3D architectural monolith showcase with locked circular medallions")}
+  // 14 subtle rising golden light motes across the dark studio backdrop
+  const motes = [
+    { x: 142, y0: 270, y1: 215, r: 1.2, dur: "6.4s", begin: "0.0s" },
+    { x: 196, y0: 210, y1: 158, r: 1.5, dur: "7.8s", begin: "1.3s" },
+    { x: 254, y0: 150, y1: 102, r: 1.0, dur: "5.9s", begin: "2.6s" },
+    { x: 298, y0: 245, y1: 195, r: 1.3, dur: "7.1s", begin: "0.8s" },
+    { x: 382, y0: 132, y1: 82, r: 1.1, dur: "6.8s", begin: "3.2s" },
+    { x: 428, y0: 84, y1: 38, r: 1.6, dur: "8.2s", begin: "1.9s" },
+    { x: 472, y0: 102, y1: 50, r: 1.0, dur: "5.6s", begin: "4.1s" },
+    { x: 544, y0: 96, y1: 44, r: 1.4, dur: "7.4s", begin: "0.5s" },
+    { x: 618, y0: 120, y1: 68, r: 1.2, dur: "6.2s", begin: "2.8s" },
+    { x: 662, y0: 158, y1: 108, r: 1.5, dur: "7.9s", begin: "1.1s" },
+    { x: 742, y0: 222, y1: 168, r: 1.1, dur: "6.7s", begin: "3.7s" },
+    { x: 794, y0: 175, y1: 124, r: 1.4, dur: "8.5s", begin: "0.3s" },
+    { x: 836, y0: 258, y1: 205, r: 1.0, dur: "5.8s", begin: "4.9s" },
+    { x: 874, y0: 142, y1: 94, r: 1.6, dur: "7.3s", begin: "2.1s" },
+  ];
+
+  const motesMarkup = motes
+    .map(
+      (m) => `
+    <circle cx="${m.x}" cy="${m.y0}" r="${m.r}" fill="${T.accentBright}" opacity="0">
+      <animate attributeName="cy" values="${m.y0};${m.y1}" dur="${m.dur}" begin="${m.begin}" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.75;0" dur="${m.dur}" begin="${m.begin}" repeatCount="indefinite"/>
+    </circle>`,
+    )
+    .join("");
+
+  return `${svgHeader(W, H, "Stationary 3D architectural monolith showcase with atmospheric optical animations")}
   <defs>
     <clipPath id="banner-clip">
       <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16"/>
     </clipPath>
     <clipPath id="crown-clip">
-      <circle cx="${ccx}" cy="${ccy}" r="18"/>
+      <circle cx="${ccx}" cy="${ccy}" r="18.5"/>
     </clipPath>
     <radialGradient id="medallion-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="${T.accent}" stop-opacity="0.34"/>
+      <stop offset="0%" stop-color="${T.accent}" stop-opacity="0.38"/>
       <stop offset="100%" stop-color="${T.accent}" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="banner-edge-top" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -502,44 +529,58 @@ function renderBanner(jpgPath, avatarDataUri) {
       <stop offset="50%" stop-color="${T.accentBright}" stop-opacity="1"/>
       <stop offset="100%" stop-color="${T.accentBright}" stop-opacity="0"/>
     </linearGradient>
+    <linearGradient id="horizon-scan" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="${T.accentBright}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="${T.accentBright}" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="${T.accentBright}" stop-opacity="0"/>
+    </linearGradient>
     <linearGradient id="banner-vignette" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#0B0F16" stop-opacity="0.20"/>
+      <stop offset="0%" stop-color="#0B0F16" stop-opacity="0.18"/>
       <stop offset="28%" stop-color="#0B0F16" stop-opacity="0"/>
       <stop offset="78%" stop-color="#0B0F16" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#0B0F16" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#0B0F16" stop-opacity="0.28"/>
     </linearGradient>
   </defs>
 
   <g clip-path="url(#banner-clip)">
-    <!-- Centered SMIL zoom + sway with medallions locked to the exact same 3D scene transform -->
-    <g transform="translate(500, 170)">
-      <g>
-        <animateTransform attributeName="transform" type="scale" values="1.015;1.055;1.015" dur="10s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>
-        <g>
-          <animateTransform attributeName="transform" type="translate" values="-10 0; 10 -3; -10 0" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>
-          <image href="${dataUri}" x="-500" y="-170" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/>
-          <g transform="translate(-500, -170)">
-            <!-- Center crown medallion with REAL GitHub profile avatar (locked inside tall monolith) -->
-            <g>
-              <animateTransform attributeName="transform" type="translate" values="0 0; 0 -2.5; 0 0" dur="4.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>
-              <circle cx="${ccx}" cy="${ccy}" r="31" fill="url(#medallion-glow)">
-                <animate attributeName="opacity" values="0.6;1;0.6" dur="4.2s" repeatCount="indefinite"/>
-              </circle>
-              <circle cx="${ccx}" cy="${ccy}" r="25" fill="none" stroke="${T.accent}" stroke-width="1.2" stroke-dasharray="3 5.5" opacity="0.88">
-                <animateTransform attributeName="transform" type="rotate" from="0 ${ccx} ${ccy}" to="360 ${ccx} ${ccy}" dur="14s" repeatCount="indefinite"/>
-              </circle>
-              <circle cx="${ccx}" cy="${ccy}" r="${cr}" fill="${T.medallionBg}" stroke="${T.accentBorder}" stroke-width="1.5"/>
-              ${crownInner}
-              <circle cx="${ccx}" cy="${ccy}" r="18" fill="none" stroke="${T.accentBright}" stroke-width="1.0" opacity="0.8"/>
-              <rect x="${ccx - 23}" y="178" width="46" height="14" rx="4" fill="rgba(10,14,22,0.92)" stroke="rgba(224,180,90,0.42)" stroke-width="0.9"/>
-              <text x="${ccx}" y="188" text-anchor="middle" class="mono" font-size="7.3" font-weight="700" letter-spacing="0.11em" fill="${T.accentBright}">CORE</text>
-            </g>
+    <!-- 100% stationary 3D monolith backdrop (ZERO drift) -->
+    <image href="${dataUri}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/>
 
-            ${sideMarkup}
-          </g>
-        </g>
-      </g>
+    <!-- Eclipse corona traveling gold energy pulse -->
+    <path d="M 386 155 A 118 118 0 0 1 614 155" fill="none" stroke="${T.accentBright}" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="42 320" opacity="0.88">
+      <animate attributeName="stroke-dashoffset" values="362;0" dur="5.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.35;0.95;0.35" dur="5.5s" repeatCount="indefinite"/>
+    </path>
+    <path d="M 386 155 A 118 118 0 0 1 614 155" fill="none" stroke="${T.accent}" stroke-width="5" stroke-linecap="round" stroke-dasharray="42 320" opacity="0.20">
+      <animate attributeName="stroke-dashoffset" values="362;0" dur="5.5s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Subtle optical horizon scan band -->
+    <g>
+      <rect x="0" y="-32" width="${W}" height="28" fill="url(#horizon-scan)"/>
+      <line x1="0" y1="-18" x2="${W}" y2="-18" stroke="${T.accentBright}" stroke-width="0.9" opacity="0.16"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 382" dur="7.5s" repeatCount="indefinite"/>
     </g>
+
+    <!-- Rising golden light motes -->
+    ${motesMarkup}
+
+    <!-- Locked circular medallions (ZERO position drift — orbital rings rotate + halos breathe) -->
+    <g>
+      <circle cx="${ccx}" cy="${ccy}" r="33" fill="url(#medallion-glow)">
+        <animate attributeName="opacity" values="0.55;1;0.55" dur="4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="${ccx}" cy="${ccy}" r="26" fill="none" stroke="${T.accent}" stroke-width="1.25" stroke-dasharray="3 5.5" opacity="0.88">
+        <animateTransform attributeName="transform" type="rotate" from="0 ${ccx} ${ccy}" to="360 ${ccx} ${ccy}" dur="14s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="${ccx}" cy="${ccy}" r="${cr}" fill="${T.medallionBg}" stroke="${T.accentBorder}" stroke-width="1.5"/>
+      ${crownInner}
+      <circle cx="${ccx}" cy="${ccy}" r="18.5" fill="none" stroke="${T.accentBright}" stroke-width="1.0" opacity="0.82"/>
+      <rect x="${ccx - 23}" y="187" width="46" height="14" rx="4" fill="rgba(10,14,22,0.92)" stroke="rgba(224,180,90,0.44)" stroke-width="0.9"/>
+      <text x="${ccx}" y="197" text-anchor="middle" class="mono" font-size="7.3" font-weight="700" letter-spacing="0.11em" fill="${T.accentBright}">CORE</text>
+    </g>
+
+    ${sideMarkup}
 
     <rect x="0" y="0" width="${W}" height="${H}" fill="url(#banner-vignette)"/>
     <rect x="0" y="0" width="${W}" height="1.8" fill="url(#banner-edge-top)"/>
