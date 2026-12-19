@@ -1,0 +1,43 @@
+# Move this file to `.github/workflows/update-profile.yml` after granting the `workflow` OAuth scope:
+#   gh auth refresh -s workflow
+# Optional: Add a secret named `PROFILE_STATS_TOKEN` (fine-grained PAT with read-only metadata)
+# to include private repository counts and contributions in automated updates.
+
+name: Refresh Profile Telemetry
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Regenerate profile SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+        run: node scripts/generate-profile.mjs
+
+      - name: Commit updated assets if changed
+        run: |
+          if [ -n "$(git status --porcelain assets/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/
+            git commit -m "chore(telemetry): refresh profile SVGs"
+            git push
+          else
+            echo "No asset changes detected."
+          fi

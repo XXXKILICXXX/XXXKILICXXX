@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 68" width="880" height="68" role="img" aria-label="Emirhan Soytürk Profile Footer">
+  <title>Emirhan Soytürk Profile Footer</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+    
+  </style>
+  <rect x="0.5" y="0.5" width="879" height="67" rx="14" fill="#0B0D11" stroke="#1E2430" stroke-width="1"/>
+  
+  <g stroke="#D4A852" stroke-width="1.2" fill="none" opacity="0.45" stroke-linecap="square">
+    <path d="M9 15 V9 H15"/>
+    <path d="M865 9 H871 V15"/>
+    <path d="M9 53 V59 H15"/>
+    <path d="M865 59 H871 V53"/>
+  </g>
+
+  <text x="28" y="29" class="mono" font-size="10" font-weight="600" letter-spacing="0.10em" fill="#F0F4F8">EMIRHAN SOYTÜRK  ·  ISTANBUL, TÜRKİYE</text>
+  <text x="852" y="29" text-anchor="end" class="mono" font-size="10" font-weight="600" letter-spacing="0.08em" fill="#D4A852">emirhansoyturk.me  ·  @XXXKILICXXX</text>
+
+  <text x="28" y="47" class="mono" font-size="8.4" letter-spacing="0.12em" fill="#687382">BESPOKE SVG SYSTEM  ·  ZERO THIRD-PARTY STAT PROXIES</text>
+  <text x="852" y="47" text-anchor="end" class="mono" font-size="8.4" letter-spacing="0.10em" fill="#687382">SYNCED 2026-12-19</text>
+</svg>

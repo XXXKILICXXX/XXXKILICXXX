@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 276" width="880" height="276" role="img" aria-label="Emirhan Soytürk — Software Engineer &amp; Systems Builder">
+  <title>Emirhan Soytürk — Software Engineer &amp; Systems Builder</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+    
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.7; }
+      70% { transform: scale(2.35); opacity: 0; }
+      100% { transform: scale(2.35); opacity: 0; }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinRev {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 2.6s ease-out infinite;
+    }
+    .orbit-cw {
+      transform-origin: 742px 132px;
+      animation: spinSlow 52s linear infinite;
+    }
+    .orbit-ccw {
+      transform-origin: 742px 132px;
+      animation: spinRev 38s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-ring, .orbit-cw, .orbit-ccw { animation: none; }
+    }
+  
+  </style>
+  <defs>
+    <clipPath id="hero-clip">
+      <rect x="0.5" y="0.5" width="879" height="275" rx="14"/>
+    </clipPath>
+    <pattern id="hero-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.9" fill="#1E2533"/>
+    </pattern>
+    <linearGradient id="hero-top-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4A852" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#D4A852" stop-opacity="0.75"/>
+      <stop offset="72%" stop-color="#D4A852" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#D4A852" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="emblem-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D4A852" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#D4A852" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hero-side-fade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0B0D11" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0B0D11" stop-opacity="0.65"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#hero-clip)">
+    <rect x="0" y="0" width="880" height="276" fill="#0B0D11"/>
+    <rect x="0" y="0" width="880" height="276" fill="url(#hero-dots)" opacity="0.75"/>
+    <rect x="0" y="0" width="880" height="1.5" fill="url(#hero-top-accent)"/>
+
+    <!-- Ambient glow behind architectural monogram -->
+    <circle cx="742" cy="132" r="96" fill="url(#emblem-glow)"/>
+
+    <!-- Top status bar -->
+    <line x1="0" y1="42" x2="880" y2="42" stroke="#1E2430" stroke-width="1"/>
+    <circle cx="34" cy="21" r="3.5" fill="#22C55E" class="pulse-ring"/>
+    <circle cx="34" cy="21" r="3.2" fill="#22C55E"/>
+    <text x="48" y="24.5" class="mono" font-size="9.5" letter-spacing="0.11em" fill="#A2ACB9">SYS://ONLINE  ·  41.0082° N, 28.9784° E  ·  ISTANBUL, TR</text>
+    <text x="846" y="24.5" text-anchor="end" class="mono" font-size="9.5" letter-spacing="0.10em" fill="#687382">DOSSIER // 2026  ·  @XXXKILICXXX</text>
+
+    <!-- Primary identity block -->
+    <line x1="36" y1="78" x2="56" y2="78" stroke="#D4A852" stroke-width="1.5"/>
+    <text x="66" y="81.5" class="mono" font-size="10" font-weight="600" letter-spacing="0.13em" fill="#D4A852">01 / SOFTWARE ENGINEER &amp; SYSTEMS BUILDER</text>
+
+    <text x="36" y="131" font-size="40" font-weight="700" letter-spacing="-0.02em" fill="#F0F4F8">EMIRHAN SOYTÜRK</text>
+
+    <rect x="36" y="146" width="44" height="2" rx="1" fill="#D4A852"/>
+
+    <text x="36" y="175" font-size="13.5" font-weight="400" fill="#A2ACB9">Full-stack web platforms, local-first desktop apps, and developer tooling.</text>
+    <text x="36" y="197" font-size="12" font-weight="400" fill="#687382">Web platformları, masaüstü sistemler ve geliştirici otomasyon araçları.</text>
+
+    <!-- Right-side precision orbital monogram -->
+    <g>
+      <circle cx="742" cy="132" r="70" fill="none" stroke="#2A3242" stroke-width="1" stroke-dasharray="2 7" class="orbit-cw"/>
+      <circle cx="742" cy="132" r="57" fill="none" stroke="#1E2430" stroke-width="1"/>
+      <g class="orbit-ccw">
+        <path d="M701.7 91.7 A57 57 0 0 1 782.3 91.7" fill="none" stroke="#D4A852" stroke-width="1.4" stroke-linecap="round" opacity="0.72"/>
+        <path d="M782.3 172.3 A57 57 0 0 1 701.7 172.3" fill="none" stroke="#D4A852" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/>
+      </g>
+      <!-- Cardinal crosshair ticks -->
+      <line x1="742" y1="69" x2="742" y2="80" stroke="#D4A852" stroke-width="1.2"/>
+      <line x1="742" y1="184" x2="742" y2="195" stroke="#D4A852" stroke-width="1.2"/>
+      <line x1="679" y1="132" x2="690" y2="132" stroke="#D4A852" stroke-width="1.2"/>
+      <line x1="794" y1="132" x2="805" y2="132" stroke="#D4A852" stroke-width="1.2"/>
+      <!-- Center badge -->
+      <circle cx="742" cy="132" r="41" fill="#11151C" stroke="rgba(212,168,82,0.34)" stroke-width="1.2"/>
+      <text x="742" y="141" text-anchor="middle" font-size="25" font-weight="700" letter-spacing="0.10em" fill="#F0F4F8">ES</text>
+      <text x="742" y="213" text-anchor="middle" class="mono" font-size="8.2" letter-spacing="0.18em" fill="#687382">WEB · DESKTOP · CLI</text>
+    </g>
+
+    <!-- Bottom metadata bar -->
+    <line x1="0" y1="224" x2="880" y2="224" stroke="#1E2430" stroke-width="1"/>
+    <line x1="220" y1="224" x2="220" y2="276" stroke="#1E2430" stroke-width="1"/>
+    <line x1="440" y1="224" x2="440" y2="276" stroke="#1E2430" stroke-width="1"/>
+    <line x1="660" y1="224" x2="660" y2="276" stroke="#1E2430" stroke-width="1"/>
+
+    <text x="36" y="244" class="mono" font-size="8.5" letter-spacing="0.12em" fill="#687382">PORTFOLIO</text>
+    <text x="36" y="261" font-size="12" font-weight="600" fill="#F0F4F8">emirhansoyturk.me</text>
+
+    <text x="242" y="244" class="mono" font-size="8.5" letter-spacing="0.12em" fill="#687382">CORE STACK</text>
+    <text x="242" y="261" font-size="12" font-weight="500" fill="#F0F4F8">TS · Next.js · Python · C#</text>
+
+    <text x="462" y="244" class="mono" font-size="8.5" letter-spacing="0.12em" fill="#687382">DISCIPLINE</text>
+    <text x="462" y="261" font-size="12" font-weight="500" fill="#F0F4F8">Systems &amp; Product Craft</text>
+
+    <text x="682" y="244" class="mono" font-size="8.5" letter-spacing="0.12em" fill="#687382">AVAILABILITY</text>
+    <circle cx="687" cy="257" r="3" fill="#22C55E"/>
+    <text x="697" y="261" font-size="12" font-weight="500" fill="#F0F4F8">Open to Select Work</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="879" height="275" rx="14" fill="none" stroke="#1E2430" stroke-width="1"/>
+  
+  <g stroke="#D4A852" stroke-width="1.2" fill="none" opacity="0.55" stroke-linecap="square">
+    <path d="M11 19 V11 H19"/>
+    <path d="M861 11 H869 V19"/>
+    <path d="M11 257 V265 H19"/>
+    <path d="M861 265 H869 V257"/>
+  </g>
+</svg>

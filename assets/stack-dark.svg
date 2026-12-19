@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 228" width="880" height="228" role="img" aria-label="Architecture and Technology Stack">
+  <title>Architecture and Technology Stack</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+    
+  </style>
+  <rect x="0.5" y="0.5" width="879" height="227" rx="14" fill="#0B0D11" stroke="#1E2430" stroke-width="1"/>
+
+  <text x="24" y="27" class="mono" font-size="10" font-weight="600" letter-spacing="0.13em" fill="#D4A852">04 / ARCHITECTURE &amp; STACK</text>
+  <text x="856" y="27" text-anchor="end" class="mono" font-size="9.5" letter-spacing="0.10em" fill="#687382">DAILY DRIVERS BY LAYER</text>
+  <line x1="24" y1="42" x2="856" y2="42" stroke="#1E2430" stroke-width="1"/>
+
+  
+  <g>
+    
+    <text x="24" y="70" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.10em" fill="#D4A852">01 <tspan fill="#F0F4F8">INTERFACE</tspan></text>
+    <line x1="24" y1="80" x2="48" y2="80" stroke="#D4A852" stroke-width="1.4" opacity="0.6"/>
+    
+      <rect x="24" y="99" width="4" height="4" rx="1" fill="#D4A852" opacity="0.78"/>
+      <text x="36" y="104" font-size="12.2" font-weight="400" fill="#A2ACB9">TypeScript</text>
+      <rect x="24" y="122" width="4" height="4" rx="1" fill="#D4A852" opacity="0.78"/>
+      <text x="36" y="127" font-size="12.2" font-weight="400" fill="#A2ACB9">Next.js 15</text>
+      <rect x="24" y="145" width="4" height="4" rx="1" fill="#D4A852" opacity="0.78"/>
+      <text x="36" y="150" font-size="12.2" font-weight="400" fill="#A2ACB9">React 19</text>
+      <rect x="24" y="168" width="4" height="4" rx="1" fill="#D4A852" opacity="0.78"/>
+      <text x="36" y="173" font-size="12.2" font-weight="400" fill="#A2ACB9">Tailwind CSS</text>
+      <rect x="24" y="191" width="4" height="4" rx="1" fill="#D4A852" opacity="0.78"/>
+      <text x="36" y="196" font-size="12.2" font-weight="400" fill="#A2ACB9">Framer Motion</text>
+  </g>
+  <g>
+    <line x1="232" y1="58" x2="232" y2="206" stroke="#1E2430" stroke-width="1"/>
+    <text x="252" y="70" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.10em" fill="#D4A852">02 <tspan fill="#F0F4F8">BACKEND &amp; DATA</tspan></text>
+    <line x1="252" y1="80" x2="276" y2="80" stroke="#D4A852" stroke-width="1.4" opacity="0.6"/>
+    
+      <rect x="252" y="99" width="4" height="4" rx="1" fill="#D4A852" opacity="0.78"/>
+      <text x="264" y="104" font-size="12.2" font-weight="400" fill="#A2ACB9">Node.js</text>
+      <rect x="252" y="122" width="4" height="4" rx="1" fill="#D4A852" opacity="0.78"/>
+      <text x="264" y="127" font-size="12.2" font-weight="400" fill="#A2ACB9">Python</text>
+      <rect x="252" y="145" width="4" height="4" rx="1" fill="#D4A852" opacity="0.78"/>
+      <text x="264" y="150" font-size="12.2" font-weight="400" fill="#A2ACB9">PostgreSQL</text>
+      <rect x="252" y="168" width="4" height="4" rx="1" fill="#D4A852" opacity="0.78"/>
+      <text x="264" y="173" font-size="12.2" font-weight="400" fill="#A2ACB9">Supabase</text>
+      <rect x="252" y="191" width="4" height="4" rx="1" fill="#D4A852" opacity="0.78"/>
+      <text x="264" y="196" font-size="12.2" font-weight="400" fill="#A2ACB9">REST / GraphQL</text>
+  </g>
+  <g>
+    <line x1="440" y1="58" x2="440" y2="206" stroke="#1E2430" stroke-width="1"/>
+    <text x="460" y="70" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.10em" fill="#D4A852">03 <tspan fill="#F0F4F8">DESKTOP &amp; GAME</tspan></text>
+    <line x1="460" y1="80" x2="484" y2="80" stroke="#D4A852" stroke-width="1.4" opacity="0.6"/>
+    
+      <rect x="460" y="99" width="4" height="4" rx="1" fill="#D4A852" opacity="0.78"/>
+      <text x="472" y="104" font-size="12.2" font-weight="400" fill="#A2ACB9">Electron</text>
+      <rect x="460" y="122" width="4" height="4" rx="1" fill="#D4A852" opacity="0.78"/>
+      <text x="472" y="127" font-size="12.2" font-weight="400" fill="#A2ACB9">C# / .NET</text>
+      <rect x="460" y="145" width="4" height="4" rx="1" fill="#D4A852" opacity="0.78"/>
+      <text x="472" y="150" font-size="12.2" font-weight="400" fill="#A2ACB9">Unity Server Plugins</text>
+      <rect x="460" y="168" width="4" height="4" rx="1" fill="#D4A852" opacity="0.78"/>
+      <text x="472" y="173" font-size="12.2" font-weight="400" fill="#A2ACB9">Windows Tooling</text>
+      <rect x="460" y="191" width="4" height="4" rx="1" fill="#D4A852" opacity="0.78"/>
+      <text x="472" y="196" font-size="12.2" font-weight="400" fill="#A2ACB9">PowerShell</text>
+  </g>
+  <g>
+    <line x1="648" y1="58" x2="648" y2="206" stroke="#1E2430" stroke-width="1"/>
+    <text x="668" y="70" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.10em" fill="#D4A852">04 <tspan fill="#F0F4F8">AUTOMATION &amp; AI</tspan></text>
+    <line x1="668" y1="80" x2="692" y2="80" stroke="#D4A852" stroke-width="1.4" opacity="0.6"/>
+    
+      <rect x="668" y="99" width="4" height="4" rx="1" fill="#D4A852" opacity="0.78"/>
+      <text x="680" y="104" font-size="12.2" font-weight="400" fill="#A2ACB9">MCP Servers</text>
+      <rect x="668" y="122" width="4" height="4" rx="1" fill="#D4A852" opacity="0.78"/>
+      <text x="680" y="127" font-size="12.2" font-weight="400" fill="#A2ACB9">VS Code Extensions</text>
+      <rect x="668" y="145" width="4" height="4" rx="1" fill="#D4A852" opacity="0.78"/>
+      <text x="680" y="150" font-size="12.2" font-weight="400" fill="#A2ACB9">Git &amp; GitHub CLI</text>
+      <rect x="668" y="168" width="4" height="4" rx="1" fill="#D4A852" opacity="0.78"/>
+      <text x="680" y="173" font-size="12.2" font-weight="400" fill="#A2ACB9">OpenAI / Claude APIs</text>
+      <rect x="668" y="191" width="4" height="4" rx="1" fill="#D4A852" opacity="0.78"/>
+      <text x="680" y="196" font-size="12.2" font-weight="400" fill="#A2ACB9">GitHub Actions</text>
+  </g>
+</svg>
