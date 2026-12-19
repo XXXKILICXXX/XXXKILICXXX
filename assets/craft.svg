@@ -4,25 +4,31 @@
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
     .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
-    
   </style>
   <defs>
-    <linearGradient id="craft-bg-en" x1="0%" y1="0%" x2="100%" y2="100%">
+    <clipPath id="craft-clip"><rect x="0.5" y="0.5" width="999" height="361" rx="16"/></clipPath>
+    <linearGradient id="craft-bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#131A26"/>
       <stop offset="100%" stop-color="#0E131C"/>
     </linearGradient>
+    <linearGradient id="craft-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F0CA78" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#F0CA78" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#F0CA78" stop-opacity="0"/>
+    </linearGradient>
   </defs>
-  <rect x="0.5" y="0.5" width="999" height="361" rx="16" fill="url(#craft-bg-en)" stroke="#253145" stroke-width="1.2"/>
-
-  <text x="28" y="30" class="mono" font-size="10.8" font-weight="600" letter-spacing="0.13em" fill="#E0B45A">02 / WHAT I BUILD</text>
-  <text x="972" y="30" text-anchor="end" class="mono" font-size="10" letter-spacing="0.11em" fill="#7E8B9E">CORE ENGINEERING DISCIPLINES</text>
-  <line x1="28" y1="45" x2="972" y2="45" stroke="#253145" stroke-width="1"/>
-
-  
+  <g clip-path="url(#craft-clip)">
+    <rect x="0" y="0" width="1000" height="362" fill="url(#craft-bg)"/>
+    <rect x="-260" y="0" width="220" height="2" fill="url(#craft-sheen)">
+      <animate attributeName="x" values="-260;1060" dur="7s" repeatCount="indefinite"/>
+    </rect>
+    <text x="28" y="30" class="mono" font-size="10.8" font-weight="600" letter-spacing="0.13em" fill="#E0B45A">02 / WHAT I BUILD</text>
+    <text x="972" y="30" text-anchor="end" class="mono" font-size="10" letter-spacing="0.11em" fill="#7E8B9E">CORE ENGINEERING DISCIPLINES</text>
+    <line x1="28" y1="45" x2="972" y2="45" stroke="#253145" stroke-width="1"/>
+    
   <g>
     <rect x="28" y="60" width="464" height="132" rx="12" fill="#17202E" stroke="#253145" stroke-width="1.1"/>
-    <line x1="50" y1="60.9" x2="120" y2="60.9" stroke="#E0B45A" stroke-width="1.8" opacity="0.78"/>
-
+    <line x1="50" y1="60.9" x2="120" y2="60.9" stroke="#E0B45A" stroke-width="1.8" opacity="0.82"/>
     <g transform="translate(52, 80)">
       
         <rect x="0" y="1" width="22" height="17" rx="3" fill="none" stroke="#E0B45A" stroke-width="1.5"/>
@@ -33,19 +39,16 @@
     </g>
     <text x="86" y="93" font-size="18.2" font-weight="700" letter-spacing="-0.015em" fill="#F6F8FA">Web Platforms</text>
     <text x="468" y="92" text-anchor="end" class="mono" font-size="8.8" font-weight="600" letter-spacing="0.10em" fill="#E0B45A">01 <tspan fill="#7E8B9E">/ FULL-STACK WEB</tspan></text>
-
     <text x="52" y="122" font-size="12.8" fill="#B6C2D2">
       <tspan x="52" dy="0">Production full-stack interfaces, App Router backends,</tspan>
       <tspan x="52" dy="19">authentication flows, and responsive motion systems.</tspan>
     </text>
-
     <line x1="52" y1="158" x2="468" y2="158" stroke="#253145" stroke-width="1"/>
     <text x="52" y="178" class="mono" font-size="10.2" letter-spacing="0.03em" fill="#7E8B9E">Next.js  ·  React  ·  TypeScript  ·  Supabase</text>
   </g>
   <g>
     <rect x="508" y="60" width="464" height="132" rx="12" fill="#17202E" stroke="#253145" stroke-width="1.1"/>
-    <line x1="530" y1="60.9" x2="600" y2="60.9" stroke="#E0B45A" stroke-width="1.8" opacity="0.78"/>
-
+    <line x1="530" y1="60.9" x2="600" y2="60.9" stroke="#E0B45A" stroke-width="1.8" opacity="0.82"/>
     <g transform="translate(532, 80)">
       
         <rect x="1" y="1" width="20" height="13.5" rx="2.5" fill="none" stroke="#E0B45A" stroke-width="1.5"/>
@@ -57,19 +60,16 @@
     </g>
     <text x="566" y="93" font-size="18.2" font-weight="700" letter-spacing="-0.015em" fill="#F6F8FA">Desktop Software</text>
     <text x="948" y="92" text-anchor="end" class="mono" font-size="8.8" font-weight="600" letter-spacing="0.10em" fill="#E0B45A">02 <tspan fill="#7E8B9E">/ LOCAL-FIRST</tspan></text>
-
     <text x="532" y="122" font-size="12.8" fill="#B6C2D2">
       <tspan x="532" dy="0">Fast, local-first Windows and cross-platform desktop</tspan>
       <tspan x="532" dy="19">applications engineered for reliable daily workflows.</tspan>
     </text>
-
     <line x1="532" y1="158" x2="948" y2="158" stroke="#253145" stroke-width="1"/>
-    <text x="532" y="178" class="mono" font-size="10.2" letter-spacing="0.03em" fill="#7E8B9E">Electron  ·  C# / .NET  ·  Python  ·  Native UI</text>
+    <text x="532" y="178" class="mono" font-size="10.2" letter-spacing="0.03em" fill="#7E8B9E">Electron  ·  C# / .NET  ·  Python  ·  Rust</text>
   </g>
   <g>
     <rect x="28" y="210" width="464" height="132" rx="12" fill="#17202E" stroke="#253145" stroke-width="1.1"/>
-    <line x1="50" y1="210.9" x2="120" y2="210.9" stroke="#E0B45A" stroke-width="1.8" opacity="0.78"/>
-
+    <line x1="50" y1="210.9" x2="120" y2="210.9" stroke="#E0B45A" stroke-width="1.8" opacity="0.82"/>
     <g transform="translate(52, 230)">
       
         <rect x="0.5" y="1" width="21" height="17" rx="3" fill="none" stroke="#E0B45A" stroke-width="1.5"/>
@@ -78,19 +78,16 @@
     </g>
     <text x="86" y="243" font-size="18.2" font-weight="700" letter-spacing="-0.015em" fill="#F6F8FA">Developer Tooling</text>
     <text x="468" y="242" text-anchor="end" class="mono" font-size="8.8" font-weight="600" letter-spacing="0.10em" fill="#E0B45A">03 <tspan fill="#7E8B9E">/ AUTOMATION</tspan></text>
-
     <text x="52" y="272" font-size="12.8" fill="#B6C2D2">
       <tspan x="52" dy="0">Backup-safe CLI pipelines, IDE extensions, and custom</tspan>
       <tspan x="52" dy="19">MCP servers that automate engineering workflows.</tspan>
     </text>
-
     <line x1="52" y1="308" x2="468" y2="308" stroke="#253145" stroke-width="1"/>
     <text x="52" y="328" class="mono" font-size="10.2" letter-spacing="0.03em" fill="#7E8B9E">Node.js  ·  TypeScript  ·  MCP  ·  Git / CLI</text>
   </g>
   <g>
     <rect x="508" y="210" width="464" height="132" rx="12" fill="#17202E" stroke="#253145" stroke-width="1.1"/>
-    <line x1="530" y1="210.9" x2="600" y2="210.9" stroke="#E0B45A" stroke-width="1.8" opacity="0.78"/>
-
+    <line x1="530" y1="210.9" x2="600" y2="210.9" stroke="#E0B45A" stroke-width="1.8" opacity="0.82"/>
     <g transform="translate(532, 230)">
       
         <circle cx="11" cy="9.5" r="3" fill="none" stroke="#E0B45A" stroke-width="1.5"/>
@@ -105,13 +102,13 @@
     </g>
     <text x="566" y="243" font-size="18.2" font-weight="700" letter-spacing="-0.015em" fill="#F6F8FA">AI &amp; Integrations</text>
     <text x="948" y="242" text-anchor="end" class="mono" font-size="8.8" font-weight="600" letter-spacing="0.10em" fill="#E0B45A">04 <tspan fill="#7E8B9E">/ INTELLIGENCE</tspan></text>
-
     <text x="532" y="272" font-size="12.8" fill="#B6C2D2">
       <tspan x="532" dy="0">Multi-model API orchestration, structured agent tools,</tspan>
       <tspan x="532" dy="19">and resilient service layers built for real usage.</tspan>
     </text>
-
     <line x1="532" y1="308" x2="948" y2="308" stroke="#253145" stroke-width="1"/>
     <text x="532" y="328" class="mono" font-size="10.2" letter-spacing="0.03em" fill="#7E8B9E">LLM APIs  ·  REST  ·  GraphQL  ·  Automation</text>
   </g>
+  </g>
+  <rect x="0.5" y="0.5" width="999" height="361" rx="16" fill="none" stroke="#253145" stroke-width="1.2"/>
 </svg>

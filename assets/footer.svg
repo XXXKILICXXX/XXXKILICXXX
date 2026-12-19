@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 74" width="1000" height="74" role="img" aria-label="XXXKILICXXX Profile Footer">
+  <title>XXXKILICXXX Profile Footer</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <defs>
+    <clipPath id="foot-clip"><rect x="0.5" y="0.5" width="999" height="73" rx="14"/></clipPath>
+    <linearGradient id="foot-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#131A26"/>
+      <stop offset="100%" stop-color="#0E131C"/>
+    </linearGradient>
+    <linearGradient id="foot-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F0CA78" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#F0CA78" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#F0CA78" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#foot-clip)">
+    <rect x="0" y="0" width="1000" height="74" fill="url(#foot-bg)"/>
+    <rect x="-240" y="0" width="220" height="2" fill="url(#foot-sheen)">
+      <animate attributeName="x" values="-240;1040" dur="6.4s" repeatCount="indefinite"/>
+    </rect>
+    <text x="32" y="32" class="mono" font-size="10.6" font-weight="700" letter-spacing="0.12em" fill="#F6F8FA">XXXKILICXXX  ·  TURKEY</text>
+    <text x="968" y="32" text-anchor="end" class="mono" font-size="10.4" font-weight="600" letter-spacing="0.10em" fill="#E0B45A">BUILDING SINCE 2022  ·  @XXXKILICXXX</text>
+    <text x="32" y="51" class="mono" font-size="8.8" letter-spacing="0.12em" fill="#7E8B9E">DARK ARCHITECTURAL DOSSIER  ·  LIVE GRAPHQL SYNC</text>
+    <text x="968" y="51" text-anchor="end" class="mono" font-size="8.8" letter-spacing="0.11em" fill="#7E8B9E">SYNCED 2026-12-19</text>
+  </g>
+  <rect x="0.5" y="0.5" width="999" height="73" rx="14" fill="none" stroke="#253145" stroke-width="1.2"/>
+  
+  <g stroke="#E0B45A" stroke-width="1.4" fill="none" opacity="0.55" stroke-linecap="square">
+    <path d="M10 17 V10 H17"/>
+    <path d="M983 10 H990 V17"/>
+    <path d="M10 57 V64 H17"/>
+    <path d="M983 64 H990 V57"/>
+  </g>
+</svg>
