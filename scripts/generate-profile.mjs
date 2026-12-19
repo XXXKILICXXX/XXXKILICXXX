@@ -350,14 +350,14 @@ function renderHero(metrics, avatarDataUri) {
 
     <!-- Primary identity block -->
     <line x1="42" y1="88" x2="66" y2="88" stroke="${T.accent}" stroke-width="1.8"/>
-    <text x="77" y="92" class="mono" font-size="10.6" font-weight="600" letter-spacing="0.13em" fill="${T.accent}">01 / SOFTWARE ENGINEER &amp; SYSTEMS BUILDER</text>
+    <text x="77" y="92" class="mono" font-size="10.4" font-weight="600" letter-spacing="0.12em" fill="${T.accent}">01 / AI-AUGMENTED SOFTWARE ENGINEER &amp; BUILDER</text>
 
     <text x="42" y="152" font-size="52" font-weight="800" letter-spacing="-0.02em" fill="url(#hero-title-grad)">${esc(metrics.login)}</text>
 
     <rect x="42" y="170" width="58" height="2.6" rx="1.3" fill="${T.accent}"/>
 
-    <text x="42" y="204" font-size="15.2" font-weight="500" fill="${T.textSec}">Building full-stack web platforms, desktop systems, and developer tooling.</text>
-    <text x="42" y="229" font-size="13.4" font-weight="400" fill="${T.textMuted}">Writing software since ${CODING_SINCE} — focused on clean architecture and craft.</text>
+    <text x="42" y="204" font-size="15.0" font-weight="500" fill="${T.textSec}">Building full-stack web platforms, desktop systems, and AI-powered tooling.</text>
+    <text x="42" y="229" font-size="13.2" font-weight="400" fill="${T.textMuted}">Coding since ${CODING_SINCE} from Turkey — pairing clean architecture with modern AI workflows.</text>
 
     <!-- Right-side SMIL-animated orbital frame with REAL GitHub profile avatar -->
     <g>
@@ -444,18 +444,18 @@ function renderBanner(jpgPath, avatarDataUri) {
   const buf = fs.readFileSync(jpgPath);
   const dataUri = `data:image/jpeg;base64,${buf.toString("base64")}`;
 
-  // Crown medallion avatar (center tall monolith)
-  const ccx = 500;
-  const ccy = 100;
-  const cr = 26;
+  // Crown medallion avatar (center tall monolith — cleanly positioned with generous clearance)
+  const ccx = 498;
+  const ccy = 92;
+  const cr = 25;
   const crownInner = avatarDataUri
-    ? `<image href="${avatarDataUri}" x="${ccx - 23}" y="${ccy - 23}" width="46" height="46" preserveAspectRatio="xMidYMid slice" clip-path="url(#crown-clip)"/>`
+    ? `<image href="${avatarDataUri}" x="${ccx - 22}" y="${ccy - 22}" width="44" height="44" preserveAspectRatio="xMidYMid slice" clip-path="url(#crown-clip)"/>`
     : `<circle cx="${ccx}" cy="${ccy}" r="12" fill="${T.accent}" opacity="0.45"/>`;
 
   const sideMedallions = [
-    { cx: 318, cy: 146, r: 22, ringR: 28, icon: "web", label: "WEB", labelY: 187, floatVals: "0 0; 0 -6; 0 0", floatDur: "4.8s", rotFrom: 0, rotTo: 360, rotDur: "16s" },
-    { cx: 694, cy: 164, r: 22, ringR: 28, icon: "systems", label: "SYSTEMS", labelY: 205, floatVals: "0 0; 0 6; 0 0", floatDur: "4.6s", rotFrom: 360, rotTo: 0, rotDur: "15s" },
-    { cx: 588, cy: 238, r: 20, ringR: 26, icon: "ai", label: "AI · CLI", labelY: 277, floatVals: "0 0; 0 -5; 0 0", floatDur: "3.9s", rotFrom: 0, rotTo: 360, rotDur: "13s" },
+    { cx: 318, cy: 122, r: 21, ringR: 27, icon: "web", label: "WEB", labelY: 165, pillW: 52, floatVals: "0 0; 0 -5; 0 0", floatDur: "4.8s", rotFrom: 0, rotTo: 360, rotDur: "16s" },
+    { cx: 708, cy: 146, r: 21, ringR: 27, icon: "systems", label: "SYSTEMS", labelY: 189, pillW: 66, floatVals: "0 0; 0 5; 0 0", floatDur: "4.6s", rotFrom: 360, rotTo: 0, rotDur: "15s" },
+    { cx: 590, cy: 210, r: 19, ringR: 25, icon: "ai", label: "AI · CLI", labelY: 251, pillW: 62, floatVals: "0 0; 0 -4.5; 0 0", floatDur: "3.9s", rotFrom: 0, rotTo: 360, rotDur: "13s" },
   ];
 
   const sideMarkup = sideMedallions
@@ -466,12 +466,12 @@ function renderBanner(jpgPath, avatarDataUri) {
       <circle cx="${m.cx}" cy="${m.cy}" r="${m.ringR + 6}" fill="url(#medallion-glow)">
         <animate attributeName="opacity" values="0.5;0.95;0.5" dur="${m.floatDur}" repeatCount="indefinite"/>
       </circle>
-      <circle cx="${m.cx}" cy="${m.cy}" r="${m.ringR}" fill="none" stroke="${T.accent}" stroke-width="1.2" stroke-dasharray="3 6" opacity="0.72">
+      <circle cx="${m.cx}" cy="${m.cy}" r="${m.ringR}" fill="none" stroke="${T.accent}" stroke-width="1.2" stroke-dasharray="3 6" opacity="0.76">
         <animateTransform attributeName="transform" type="rotate" from="${m.rotFrom} ${m.cx} ${m.cy}" to="${m.rotTo} ${m.cx} ${m.cy}" dur="${m.rotDur}" repeatCount="indefinite"/>
       </circle>
       <circle cx="${m.cx}" cy="${m.cy}" r="${m.r}" fill="${T.medallionBg}" stroke="${T.accentBorder}" stroke-width="1.4"/>
       ${medallionIcon(m.icon, m.cx, m.cy, T.accentBright)}
-      <rect x="${m.cx - 28}" y="${m.labelY - 10}" width="56" height="14" rx="4" fill="rgba(10,14,22,0.82)" stroke="rgba(224,180,90,0.28)" stroke-width="0.8"/>
+      <rect x="${m.cx - m.pillW / 2}" y="${m.labelY - 10}" width="${m.pillW}" height="14" rx="4" fill="rgba(10,14,22,0.90)" stroke="rgba(224,180,90,0.38)" stroke-width="0.9"/>
       <text x="${m.cx}" y="${m.labelY}" text-anchor="middle" class="mono" font-size="7.6" font-weight="700" letter-spacing="0.11em" fill="${T.text}">${esc(m.label)}</text>
     </g>`,
     )
@@ -483,7 +483,7 @@ function renderBanner(jpgPath, avatarDataUri) {
       <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16"/>
     </clipPath>
     <clipPath id="crown-clip">
-      <circle cx="${ccx}" cy="${ccy}" r="23"/>
+      <circle cx="${ccx}" cy="${ccy}" r="22"/>
     </clipPath>
     <radialGradient id="medallion-glow" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="${T.accent}" stop-opacity="0.34"/>
@@ -529,18 +529,18 @@ function renderBanner(jpgPath, avatarDataUri) {
 
     <!-- Center crown medallion with REAL GitHub profile avatar (NO arrows / NO lines) -->
     <g>
-      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -7; 0 0" dur="4.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>
-      <circle cx="${ccx}" cy="${ccy}" r="42" fill="url(#medallion-glow)">
+      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -5; 0 0" dur="4.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>
+      <circle cx="${ccx}" cy="${ccy}" r="40" fill="url(#medallion-glow)">
         <animate attributeName="opacity" values="0.6;1;0.6" dur="4.2s" repeatCount="indefinite"/>
       </circle>
-      <circle cx="${ccx}" cy="${ccy}" r="33" fill="none" stroke="${T.accent}" stroke-width="1.3" stroke-dasharray="3.5 6.5" opacity="0.88">
+      <circle cx="${ccx}" cy="${ccy}" r="32" fill="none" stroke="${T.accent}" stroke-width="1.3" stroke-dasharray="3.5 6.5" opacity="0.88">
         <animateTransform attributeName="transform" type="rotate" from="0 ${ccx} ${ccy}" to="360 ${ccx} ${ccy}" dur="14s" repeatCount="indefinite"/>
       </circle>
       <circle cx="${ccx}" cy="${ccy}" r="${cr}" fill="${T.medallionBg}" stroke="${T.accentBorder}" stroke-width="1.6"/>
       ${crownInner}
-      <circle cx="${ccx}" cy="${ccy}" r="23" fill="none" stroke="${T.accentBright}" stroke-width="1.1" opacity="0.75"/>
-      <rect x="${ccx - 24}" y="136" width="48" height="14" rx="4" fill="rgba(10,14,22,0.84)" stroke="rgba(224,180,90,0.34)" stroke-width="0.8"/>
-      <text x="${ccx}" y="146" text-anchor="middle" class="mono" font-size="7.6" font-weight="700" letter-spacing="0.12em" fill="${T.accentBright}">CORE</text>
+      <circle cx="${ccx}" cy="${ccy}" r="22" fill="none" stroke="${T.accentBright}" stroke-width="1.1" opacity="0.78"/>
+      <rect x="${ccx - 25}" y="128" width="50" height="14" rx="4" fill="rgba(10,14,22,0.92)" stroke="rgba(224,180,90,0.42)" stroke-width="0.9"/>
+      <text x="${ccx}" y="138" text-anchor="middle" class="mono" font-size="7.6" font-weight="700" letter-spacing="0.12em" fill="${T.accentBright}">CORE</text>
     </g>
 
     ${sideMarkup}
@@ -589,17 +589,98 @@ function craftIcon(type, color) {
   }
 }
 
+function renderAbout() {
+  const W = 1000;
+  const H = 268;
+
+  const specs = [
+    { key: "AI WORKFLOW", val: "Agentic coding, multi-LLM APIs &amp; custom MCP tooling" },
+    { key: "ENGINEERING", val: "End-to-end ownership from UI craft to backend systems" },
+    { key: "PRIVATE WORK", val: "Most active builds live in private production repos" },
+    { key: "FOCUS AREAS", val: "Clean architecture, speed, safety &amp; maintainable code" },
+  ];
+
+  const rowsMarkup = specs
+    .map((s, idx) => {
+      const y = 108 + idx * 36;
+      const divider =
+        idx < specs.length - 1
+          ? `<line x1="520" y1="${y + 13}" x2="948" y2="${y + 13}" stroke="${T.border}" stroke-width="1"/>`
+          : "";
+      return `
+    <g>
+      <text x="520" y="${y}" class="mono" font-size="8.6" font-weight="700" letter-spacing="0.10em" fill="${T.accent}">${s.key}</text>
+      <text x="626" y="${y}" font-size="12.0" font-weight="400" fill="${T.textSec}">${s.val}</text>
+      ${divider}
+    </g>`;
+    })
+    .join("");
+
+  return `${svgHeader(W, H, "About and AI-Augmented Engineering Workflow")}
+  <defs>
+    <clipPath id="about-clip"><rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16"/></clipPath>
+    <linearGradient id="about-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${T.bgTop}"/>
+      <stop offset="100%" stop-color="${T.bgBottom}"/>
+    </linearGradient>
+    <linearGradient id="about-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="${T.accentBright}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="${T.accentBright}" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="${T.accentBright}" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#about-clip)">
+    <rect x="0" y="0" width="${W}" height="${H}" fill="url(#about-bg)"/>
+    <rect x="-260" y="0" width="220" height="2" fill="url(#about-sheen)">
+      <animate attributeName="x" values="-260;1060" dur="6.8s" repeatCount="indefinite"/>
+    </rect>
+
+    <text x="28" y="30" class="mono" font-size="10.8" font-weight="600" letter-spacing="0.13em" fill="${T.accent}">02 / ABOUT &amp; AI WORKFLOW</text>
+    <text x="${W - 28}" y="30" text-anchor="end" class="mono" font-size="10" letter-spacing="0.11em" fill="${T.textMuted}">PROFILE BRIEF · SINCE ${CODING_SINCE}</text>
+    <line x1="28" y1="45" x2="${W - 28}" y2="45" stroke="${T.border}" stroke-width="1"/>
+
+    <!-- Left Overview panel -->
+    <rect x="28" y="60" width="452" height="188" rx="12" fill="${T.surface}" stroke="${T.border}" stroke-width="1.1"/>
+    <line x1="50" y1="60.9" x2="122" y2="60.9" stroke="${T.accent}" stroke-width="1.8" opacity="0.82"/>
+    <text x="52" y="84" class="mono" font-size="9.0" font-weight="700" letter-spacing="0.12em" fill="${T.accent}">OVERVIEW &amp; APPROACH</text>
+
+    <text x="52" y="114" font-size="12.6" fill="${T.textSec}">
+      <tspan x="52" dy="0">Independent software engineer based in Turkey, building</tspan>
+      <tspan x="52" dy="20">since ${CODING_SINCE} across web platforms, local-first desktop apps,</tspan>
+      <tspan x="52" dy="20">and automated developer workflows from scratch.</tspan>
+    </text>
+
+    <text x="52" y="180" font-size="12.6" fill="${T.text}">
+      <tspan x="52" dy="0">Actively integrates modern AI models and agentic coding</tspan>
+      <tspan x="52" dy="20">workflows (LLMs, custom MCP servers, automation tools) to</tspan>
+      <tspan x="52" dy="20">accelerate architecture, iteration, and shipping quality.</tspan>
+    </text>
+
+    <!-- Right Structured Spec panel -->
+    <rect x="496" y="60" width="476" height="188" rx="12" fill="${T.surface}" stroke="${T.border}" stroke-width="1.1"/>
+    <line x1="518" y1="60.9" x2="590" y2="60.9" stroke="${T.accent}" stroke-width="1.8" opacity="0.82"/>
+    <text x="520" y="84" class="mono" font-size="9.0" font-weight="700" letter-spacing="0.12em" fill="${T.accent}">HOW I WORK</text>
+    ${rowsMarkup}
+  </g>
+  <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" fill="none" stroke="${T.border}" stroke-width="1.2"/>
+</svg>
+`;
+}
+
 function renderCraft() {
   const W = 1000;
-  const H = 362;
+  const H = 396;
   const cards = [
     {
       index: "01",
       icon: "web",
       tag: "FULL-STACK WEB",
       title: "Web Platforms",
-      line1: "Production full-stack interfaces, App Router backends,",
-      line2: "authentication flows, and responsive motion systems.",
+      lines: [
+        "End-to-end Next.js and React apps built with TypeScript,",
+        "server-side auth, PostgreSQL/Supabase data layers, and",
+        "responsive, high-contrast interfaces with fluid motion.",
+      ],
       stack: "Next.js  ·  React  ·  TypeScript  ·  Supabase",
       x: 28,
       y: 60,
@@ -608,9 +689,12 @@ function renderCraft() {
       index: "02",
       icon: "desktop",
       tag: "LOCAL-FIRST",
-      title: "Desktop Software",
-      line1: "Fast, local-first Windows and cross-platform desktop",
-      line2: "applications engineered for reliable daily workflows.",
+      title: "Desktop & Native Software",
+      lines: [
+        "Fast Windows and cross-platform desktop applications",
+        "designed for reliable offline-capable daily workflows,",
+        "clean local persistence, and lightweight performance.",
+      ],
       stack: "Electron  ·  C# / .NET  ·  Python  ·  Rust",
       x: 508,
       y: 60,
@@ -619,23 +703,29 @@ function renderCraft() {
       index: "03",
       icon: "tooling",
       tag: "AUTOMATION",
-      title: "Developer Tooling",
-      line1: "Backup-safe CLI pipelines, IDE extensions, and custom",
-      line2: "MCP servers that automate engineering workflows.",
+      title: "Developer Tooling & CLIs",
+      lines: [
+        "Backup-first Git workflows, safety-checked CLI engines,",
+        "IDE extensions, and custom MCP panels that eliminate",
+        "manual friction and protect sensitive configs.",
+      ],
       stack: "Node.js  ·  TypeScript  ·  MCP  ·  Git / CLI",
       x: 28,
-      y: 210,
+      y: 224,
     },
     {
       index: "04",
       icon: "ai",
-      tag: "INTELLIGENCE",
-      title: "AI & Integrations",
-      line1: "Multi-model API orchestration, structured agent tools,",
-      line2: "and resilient service layers built for real usage.",
-      stack: "LLM APIs  ·  REST  ·  GraphQL  ·  Automation",
+      tag: "AI WORKFLOW",
+      title: "AI-Assisted Systems & Agents",
+      lines: [
+        "Daily AI-augmented development paired with multi-model",
+        "API orchestration, structured agent tooling, and custom",
+        "automation pipelines built for real-world reliability.",
+      ],
+      stack: "LLM APIs  ·  Agents  ·  REST / GraphQL  ·  MCP",
       x: 508,
-      y: 210,
+      y: 224,
     },
   ];
 
@@ -643,19 +733,20 @@ function renderCraft() {
     .map(
       (c) => `
   <g>
-    <rect x="${c.x}" y="${c.y}" width="464" height="132" rx="12" fill="${T.surface}" stroke="${T.border}" stroke-width="1.1"/>
+    <rect x="${c.x}" y="${c.y}" width="464" height="148" rx="12" fill="${T.surface}" stroke="${T.border}" stroke-width="1.1"/>
     <line x1="${c.x + 22}" y1="${c.y + 0.9}" x2="${c.x + 92}" y2="${c.y + 0.9}" stroke="${T.accent}" stroke-width="1.8" opacity="0.82"/>
     <g transform="translate(${c.x + 24}, ${c.y + 20})">
       ${craftIcon(c.icon, T.accent)}
     </g>
-    <text x="${c.x + 58}" y="${c.y + 33}" font-size="18.2" font-weight="700" letter-spacing="-0.015em" fill="${T.text}">${esc(c.title)}</text>
-    <text x="${c.x + 440}" y="${c.y + 32}" text-anchor="end" class="mono" font-size="8.8" font-weight="600" letter-spacing="0.10em" fill="${T.accent}">${esc(c.index)} <tspan fill="${T.textMuted}">/ ${esc(c.tag)}</tspan></text>
-    <text x="${c.x + 24}" y="${c.y + 62}" font-size="12.8" fill="${T.textSec}">
-      <tspan x="${c.x + 24}" dy="0">${esc(c.line1)}</tspan>
-      <tspan x="${c.x + 24}" dy="19">${esc(c.line2)}</tspan>
+    <text x="${c.x + 58}" y="${c.y + 33}" font-size="17.8" font-weight="700" letter-spacing="-0.015em" fill="${T.text}">${esc(c.title)}</text>
+    <text x="${c.x + 440}" y="${c.y + 32}" text-anchor="end" class="mono" font-size="8.6" font-weight="600" letter-spacing="0.09em" fill="${T.accent}">${esc(c.index)} <tspan fill="${T.textMuted}">/ ${esc(c.tag)}</tspan></text>
+    <text x="${c.x + 24}" y="${c.y + 62}" font-size="12.5" fill="${T.textSec}">
+      <tspan x="${c.x + 24}" dy="0">${esc(c.lines[0])}</tspan>
+      <tspan x="${c.x + 24}" dy="18.5">${esc(c.lines[1])}</tspan>
+      <tspan x="${c.x + 24}" dy="18.5">${esc(c.lines[2])}</tspan>
     </text>
-    <line x1="${c.x + 24}" y1="${c.y + 98}" x2="${c.x + 440}" y2="${c.y + 98}" stroke="${T.border}" stroke-width="1"/>
-    <text x="${c.x + 24}" y="${c.y + 118}" class="mono" font-size="10.2" letter-spacing="0.03em" fill="${T.textMuted}">${esc(c.stack)}</text>
+    <line x1="${c.x + 24}" y1="${c.y + 115}" x2="${c.x + 440}" y2="${c.y + 115}" stroke="${T.border}" stroke-width="1"/>
+    <text x="${c.x + 24}" y="${c.y + 134}" class="mono" font-size="10.2" letter-spacing="0.03em" fill="${T.textMuted}">${esc(c.stack)}</text>
   </g>`,
     )
     .join("");
@@ -678,7 +769,7 @@ function renderCraft() {
     <rect x="-260" y="0" width="220" height="2" fill="url(#craft-sheen)">
       <animate attributeName="x" values="-260;1060" dur="7s" repeatCount="indefinite"/>
     </rect>
-    <text x="28" y="30" class="mono" font-size="10.8" font-weight="600" letter-spacing="0.13em" fill="${T.accent}">02 / WHAT I BUILD</text>
+    <text x="28" y="30" class="mono" font-size="10.8" font-weight="600" letter-spacing="0.13em" fill="${T.accent}">03 / WHAT I BUILD</text>
     <text x="${W - 28}" y="30" text-anchor="end" class="mono" font-size="10" letter-spacing="0.11em" fill="${T.textMuted}">CORE ENGINEERING DISCIPLINES</text>
     <line x1="28" y1="45" x2="${W - 28}" y2="45" stroke="${T.border}" stroke-width="1"/>
     ${cardMarkup}
@@ -802,7 +893,7 @@ function renderTelemetry(metrics) {
   </defs>
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" fill="url(#tel-bg)" stroke="${T.border}" stroke-width="1.2"/>
 
-  <text x="28" y="30" class="mono" font-size="10.8" font-weight="600" letter-spacing="0.13em" fill="${T.accent}">03 / LIVE TELEMETRY</text>
+  <text x="28" y="30" class="mono" font-size="10.8" font-weight="600" letter-spacing="0.13em" fill="${T.accent}">04 / LIVE TELEMETRY</text>
   <text x="${W - 28}" y="30" text-anchor="end" class="mono" font-size="10" letter-spacing="0.10em" fill="${T.textMuted}">GITHUB GRAPHQL SYNC · ${esc(metrics.syncedAt)}</text>
   <line x1="28" y1="45" x2="${W - 28}" y2="45" stroke="${T.border}" stroke-width="1"/>
 
@@ -900,7 +991,7 @@ function renderStack() {
   </defs>
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" fill="url(#stack-bg)" stroke="${T.border}" stroke-width="1.2"/>
 
-  <text x="28" y="30" class="mono" font-size="10.8" font-weight="600" letter-spacing="0.13em" fill="${T.accent}">04 / ARCHITECTURE &amp; STACK</text>
+  <text x="28" y="30" class="mono" font-size="10.8" font-weight="600" letter-spacing="0.13em" fill="${T.accent}">05 / ARCHITECTURE &amp; STACK</text>
   <text x="${W - 28}" y="30" text-anchor="end" class="mono" font-size="10" letter-spacing="0.11em" fill="${T.textMuted}">LANGUAGES &amp; ENGINEERING LAYERS</text>
   <line x1="28" y1="45" x2="${W - 28}" y2="45" stroke="${T.border}" stroke-width="1"/>
 
@@ -955,10 +1046,11 @@ async function main() {
   const outputs = [
     ["hero.svg", renderHero(metrics, avatarDataUri)],
     ["banner.svg", renderBanner(darkBannerJpg, avatarDataUri)],
-    ["dock-01.svg", renderDockTile("01", "CORE DISCIPLINES ↓")],
-    ["dock-02.svg", renderDockTile("02", "LIVE TELEMETRY ↓")],
-    ["dock-03.svg", renderDockTile("03", "TECH STACK ↓")],
-    ["dock-04.svg", renderDockTile("04", "GITHUB REPOS ↗")],
+    ["dock-01.svg", renderDockTile("01", "ABOUT & AI WORKFLOW ↓")],
+    ["dock-02.svg", renderDockTile("02", "WHAT I BUILD ↓")],
+    ["dock-03.svg", renderDockTile("03", "LIVE TELEMETRY ↓")],
+    ["dock-04.svg", renderDockTile("04", "TECH STACK ↓")],
+    ["about.svg", renderAbout()],
     ["craft.svg", renderCraft()],
     ["telemetry.svg", renderTelemetry(metrics)],
     ["stack.svg", renderStack()],

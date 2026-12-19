@@ -13,7 +13,7 @@
   </defs>
   <rect x="0.5" y="0.5" width="999" height="253" rx="16" fill="url(#stack-bg)" stroke="#253145" stroke-width="1.2"/>
 
-  <text x="28" y="30" class="mono" font-size="10.8" font-weight="600" letter-spacing="0.13em" fill="#E0B45A">04 / ARCHITECTURE &amp; STACK</text>
+  <text x="28" y="30" class="mono" font-size="10.8" font-weight="600" letter-spacing="0.13em" fill="#E0B45A">05 / ARCHITECTURE &amp; STACK</text>
   <text x="972" y="30" text-anchor="end" class="mono" font-size="10" letter-spacing="0.11em" fill="#7E8B9E">LANGUAGES &amp; ENGINEERING LAYERS</text>
   <line x1="28" y1="45" x2="972" y2="45" stroke="#253145" stroke-width="1"/>
 
