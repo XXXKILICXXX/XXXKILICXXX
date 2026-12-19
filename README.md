@@ -1,7 +1,7 @@
 <a id="top"></a>
 <a href="#top"><img alt="Welcome to XXXKILICXXX's GitHub Profile" src="./assets/hero.svg" width="100%"></a>
 
-> Writing software since 2022 from Turkey — building full-stack web platforms, local-first desktop software, and automated developer tooling, actively powered by modern AI &amp; agentic engineering workflows.
+> Writing software since 2022 from Turkey — building full-stack web platforms, local-first desktop software, and automated developer tooling, actively powered by modern AI &amp; agentic development workflows.
 
 <a href="#about"><img alt="Animated 3D architectural monolith showcase with circular medallions" src="./assets/banner.svg" width="100%"></a>
 
@@ -16,7 +16,7 @@
 <a href="#about"><img alt="About and AI-Augmented Workflow" src="./assets/about.svg" width="100%"></a>
 
 <a id="capabilities"></a>
-<a href="#capabilities"><img alt="What I Build — Core Engineering Disciplines" src="./assets/craft.svg" width="100%"></a>
+<a href="#capabilities"><img alt="What I Build — Core Development Areas" src="./assets/craft.svg" width="100%"></a>
 
 <a id="telemetry"></a>
 <a href="#telemetry"><img alt="Live GitHub Telemetry and Byte-Weighted Language Distribution" src="./assets/telemetry.svg" width="100%"></a>

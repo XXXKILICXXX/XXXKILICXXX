@@ -350,7 +350,7 @@ function renderHero(metrics, avatarDataUri) {
 
     <!-- Primary identity block -->
     <line x1="42" y1="88" x2="66" y2="88" stroke="${T.accent}" stroke-width="1.8"/>
-    <text x="77" y="92" class="mono" font-size="10.4" font-weight="600" letter-spacing="0.12em" fill="${T.accent}">01 / AI-AUGMENTED SOFTWARE ENGINEER &amp; BUILDER</text>
+    <text x="77" y="92" class="mono" font-size="10.4" font-weight="600" letter-spacing="0.12em" fill="${T.accent}">01 / AI-AUGMENTED SOFTWARE DEVELOPER &amp; BUILDER</text>
 
     <text x="42" y="152" font-size="52" font-weight="800" letter-spacing="-0.02em" fill="url(#hero-title-grad)">${esc(metrics.login)}</text>
 
@@ -444,46 +444,48 @@ function renderBanner(jpgPath, avatarDataUri) {
   const buf = fs.readFileSync(jpgPath);
   const dataUri = `data:image/jpeg;base64,${buf.toString("base64")}`;
 
-  // Crown medallion avatar (center tall monolith — cleanly positioned with generous clearance)
+  // Crown medallion avatar (seated strictly inside center tall monolith face, locked to scene transform)
   const ccx = 498;
-  const ccy = 92;
-  const cr = 25;
+  const ccy = 150;
+  const cr = 20;
   const crownInner = avatarDataUri
-    ? `<image href="${avatarDataUri}" x="${ccx - 22}" y="${ccy - 22}" width="44" height="44" preserveAspectRatio="xMidYMid slice" clip-path="url(#crown-clip)"/>`
-    : `<circle cx="${ccx}" cy="${ccy}" r="12" fill="${T.accent}" opacity="0.45"/>`;
+    ? `<image href="${avatarDataUri}" x="${ccx - 18}" y="${ccy - 18}" width="36" height="36" preserveAspectRatio="xMidYMid slice" clip-path="url(#crown-clip)"/>`
+    : `<circle cx="${ccx}" cy="${ccy}" r="10" fill="${T.accent}" opacity="0.45"/>`;
 
   const sideMedallions = [
-    { cx: 318, cy: 122, r: 21, ringR: 27, icon: "web", label: "WEB", labelY: 165, pillW: 52, floatVals: "0 0; 0 -5; 0 0", floatDur: "4.8s", rotFrom: 0, rotTo: 360, rotDur: "16s" },
-    { cx: 708, cy: 146, r: 21, ringR: 27, icon: "systems", label: "SYSTEMS", labelY: 189, pillW: 66, floatVals: "0 0; 0 5; 0 0", floatDur: "4.6s", rotFrom: 360, rotTo: 0, rotDur: "15s" },
-    { cx: 590, cy: 210, r: 19, ringR: 25, icon: "ai", label: "AI · CLI", labelY: 251, pillW: 62, floatVals: "0 0; 0 -4.5; 0 0", floatDur: "3.9s", rotFrom: 0, rotTo: 360, rotDur: "13s" },
+    { cx: 348, cy: 175, r: 16, ringR: 21, iconScale: 0.72, icon: "web", label: "WEB", labelY: 207, pillW: 44, floatVals: "0 0; 0 -2.5; 0 0", floatDur: "4.8s", rotFrom: 0, rotTo: 360, rotDur: "16s" },
+    { cx: 688, cy: 196, r: 16, ringR: 21, iconScale: 0.70, icon: "systems", label: "SYSTEMS", labelY: 228, pillW: 60, floatVals: "0 0; 0 2.5; 0 0", floatDur: "4.6s", rotFrom: 360, rotTo: 0, rotDur: "15s" },
+    { cx: 596, cy: 208, r: 15, ringR: 19, iconScale: 0.66, icon: "ai", label: "AI · CLI", labelY: 238, pillW: 54, floatVals: "0 0; 0 -2; 0 0", floatDur: "3.9s", rotFrom: 0, rotTo: 360, rotDur: "13s" },
   ];
 
   const sideMarkup = sideMedallions
     .map(
       (m) => `
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="${m.floatVals}" dur="${m.floatDur}" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>
-      <circle cx="${m.cx}" cy="${m.cy}" r="${m.ringR + 6}" fill="url(#medallion-glow)">
-        <animate attributeName="opacity" values="0.5;0.95;0.5" dur="${m.floatDur}" repeatCount="indefinite"/>
-      </circle>
-      <circle cx="${m.cx}" cy="${m.cy}" r="${m.ringR}" fill="none" stroke="${T.accent}" stroke-width="1.2" stroke-dasharray="3 6" opacity="0.76">
-        <animateTransform attributeName="transform" type="rotate" from="${m.rotFrom} ${m.cx} ${m.cy}" to="${m.rotTo} ${m.cx} ${m.cy}" dur="${m.rotDur}" repeatCount="indefinite"/>
-      </circle>
-      <circle cx="${m.cx}" cy="${m.cy}" r="${m.r}" fill="${T.medallionBg}" stroke="${T.accentBorder}" stroke-width="1.4"/>
-      ${medallionIcon(m.icon, m.cx, m.cy, T.accentBright)}
-      <rect x="${m.cx - m.pillW / 2}" y="${m.labelY - 10}" width="${m.pillW}" height="14" rx="4" fill="rgba(10,14,22,0.90)" stroke="rgba(224,180,90,0.38)" stroke-width="0.9"/>
-      <text x="${m.cx}" y="${m.labelY}" text-anchor="middle" class="mono" font-size="7.6" font-weight="700" letter-spacing="0.11em" fill="${T.text}">${esc(m.label)}</text>
-    </g>`,
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="${m.floatVals}" dur="${m.floatDur}" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>
+        <circle cx="${m.cx}" cy="${m.cy}" r="${m.ringR + 5}" fill="url(#medallion-glow)">
+          <animate attributeName="opacity" values="0.5;0.95;0.5" dur="${m.floatDur}" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="${m.cx}" cy="${m.cy}" r="${m.ringR}" fill="none" stroke="${T.accent}" stroke-width="1.1" stroke-dasharray="2.5 5" opacity="0.78">
+          <animateTransform attributeName="transform" type="rotate" from="${m.rotFrom} ${m.cx} ${m.cy}" to="${m.rotTo} ${m.cx} ${m.cy}" dur="${m.rotDur}" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="${m.cx}" cy="${m.cy}" r="${m.r}" fill="${T.medallionBg}" stroke="${T.accentBorder}" stroke-width="1.3"/>
+        <g transform="translate(${m.cx}, ${m.cy}) scale(${m.iconScale}) translate(${-m.cx}, ${-m.cy})">
+          ${medallionIcon(m.icon, m.cx, m.cy, T.accentBright)}
+        </g>
+        <rect x="${m.cx - m.pillW / 2}" y="${m.labelY - 10}" width="${m.pillW}" height="14" rx="4" fill="rgba(10,14,22,0.92)" stroke="rgba(224,180,90,0.40)" stroke-width="0.9"/>
+        <text x="${m.cx}" y="${m.labelY}" text-anchor="middle" class="mono" font-size="7.3" font-weight="700" letter-spacing="0.10em" fill="${T.text}">${esc(m.label)}</text>
+      </g>`,
     )
     .join("");
 
-  return `${svgHeader(W, H, "Animated 3D architectural monolith showcase with floating circular medallions")}
+  return `${svgHeader(W, H, "Animated 3D architectural monolith showcase with locked circular medallions")}
   <defs>
     <clipPath id="banner-clip">
       <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16"/>
     </clipPath>
     <clipPath id="crown-clip">
-      <circle cx="${ccx}" cy="${ccy}" r="22"/>
+      <circle cx="${ccx}" cy="${ccy}" r="18"/>
     </clipPath>
     <radialGradient id="medallion-glow" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="${T.accent}" stop-opacity="0.34"/>
@@ -509,13 +511,32 @@ function renderBanner(jpgPath, avatarDataUri) {
   </defs>
 
   <g clip-path="url(#banner-clip)">
-    <!-- Centered SMIL zoom + sway on 3D monolith backdrop -->
+    <!-- Centered SMIL zoom + sway with medallions locked to the exact same 3D scene transform -->
     <g transform="translate(500, 170)">
       <g>
-        <animateTransform attributeName="transform" type="scale" values="1.03;1.085;1.03" dur="10s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>
+        <animateTransform attributeName="transform" type="scale" values="1.015;1.055;1.015" dur="10s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>
         <g>
-          <animateTransform attributeName="transform" type="translate" values="-16 0; 16 -4; -16 0" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>
+          <animateTransform attributeName="transform" type="translate" values="-10 0; 10 -3; -10 0" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>
           <image href="${dataUri}" x="-500" y="-170" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/>
+          <g transform="translate(-500, -170)">
+            <!-- Center crown medallion with REAL GitHub profile avatar (locked inside tall monolith) -->
+            <g>
+              <animateTransform attributeName="transform" type="translate" values="0 0; 0 -2.5; 0 0" dur="4.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>
+              <circle cx="${ccx}" cy="${ccy}" r="31" fill="url(#medallion-glow)">
+                <animate attributeName="opacity" values="0.6;1;0.6" dur="4.2s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="${ccx}" cy="${ccy}" r="25" fill="none" stroke="${T.accent}" stroke-width="1.2" stroke-dasharray="3 5.5" opacity="0.88">
+                <animateTransform attributeName="transform" type="rotate" from="0 ${ccx} ${ccy}" to="360 ${ccx} ${ccy}" dur="14s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="${ccx}" cy="${ccy}" r="${cr}" fill="${T.medallionBg}" stroke="${T.accentBorder}" stroke-width="1.5"/>
+              ${crownInner}
+              <circle cx="${ccx}" cy="${ccy}" r="18" fill="none" stroke="${T.accentBright}" stroke-width="1.0" opacity="0.8"/>
+              <rect x="${ccx - 23}" y="178" width="46" height="14" rx="4" fill="rgba(10,14,22,0.92)" stroke="rgba(224,180,90,0.42)" stroke-width="0.9"/>
+              <text x="${ccx}" y="188" text-anchor="middle" class="mono" font-size="7.3" font-weight="700" letter-spacing="0.11em" fill="${T.accentBright}">CORE</text>
+            </g>
+
+            ${sideMarkup}
+          </g>
         </g>
       </g>
     </g>
@@ -526,24 +547,6 @@ function renderBanner(jpgPath, avatarDataUri) {
       <animate attributeName="x" values="-260;1060" dur="6s" repeatCount="indefinite"/>
     </rect>
     <rect x="0" y="${H - 1.5}" width="${W}" height="1.5" fill="url(#banner-edge-top)" opacity="0.55"/>
-
-    <!-- Center crown medallion with REAL GitHub profile avatar (NO arrows / NO lines) -->
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="0 0; 0 -5; 0 0" dur="4.2s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>
-      <circle cx="${ccx}" cy="${ccy}" r="40" fill="url(#medallion-glow)">
-        <animate attributeName="opacity" values="0.6;1;0.6" dur="4.2s" repeatCount="indefinite"/>
-      </circle>
-      <circle cx="${ccx}" cy="${ccy}" r="32" fill="none" stroke="${T.accent}" stroke-width="1.3" stroke-dasharray="3.5 6.5" opacity="0.88">
-        <animateTransform attributeName="transform" type="rotate" from="0 ${ccx} ${ccy}" to="360 ${ccx} ${ccy}" dur="14s" repeatCount="indefinite"/>
-      </circle>
-      <circle cx="${ccx}" cy="${ccy}" r="${cr}" fill="${T.medallionBg}" stroke="${T.accentBorder}" stroke-width="1.6"/>
-      ${crownInner}
-      <circle cx="${ccx}" cy="${ccy}" r="22" fill="none" stroke="${T.accentBright}" stroke-width="1.1" opacity="0.78"/>
-      <rect x="${ccx - 25}" y="128" width="50" height="14" rx="4" fill="rgba(10,14,22,0.92)" stroke="rgba(224,180,90,0.42)" stroke-width="0.9"/>
-      <text x="${ccx}" y="138" text-anchor="middle" class="mono" font-size="7.6" font-weight="700" letter-spacing="0.12em" fill="${T.accentBright}">CORE</text>
-    </g>
-
-    ${sideMarkup}
   </g>
 
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" fill="none" stroke="${T.border}" stroke-width="1.2"/>
@@ -595,7 +598,7 @@ function renderAbout() {
 
   const specs = [
     { key: "AI WORKFLOW", val: "Agentic coding, multi-LLM APIs &amp; custom MCP tooling" },
-    { key: "ENGINEERING", val: "End-to-end ownership from UI craft to backend systems" },
+    { key: "DEVELOPMENT", val: "End-to-end ownership from UI craft to backend systems" },
     { key: "PRIVATE WORK", val: "Most active builds live in private production repos" },
     { key: "FOCUS AREAS", val: "Clean architecture, speed, safety &amp; maintainable code" },
   ];
@@ -616,7 +619,7 @@ function renderAbout() {
     })
     .join("");
 
-  return `${svgHeader(W, H, "About and AI-Augmented Engineering Workflow")}
+  return `${svgHeader(W, H, "About and AI-Augmented Development Workflow")}
   <defs>
     <clipPath id="about-clip"><rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16"/></clipPath>
     <linearGradient id="about-bg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -645,7 +648,7 @@ function renderAbout() {
     <text x="52" y="84" class="mono" font-size="9.0" font-weight="700" letter-spacing="0.12em" fill="${T.accent}">OVERVIEW &amp; APPROACH</text>
 
     <text x="52" y="114" font-size="12.6" fill="${T.textSec}">
-      <tspan x="52" dy="0">Independent software engineer based in Turkey, building</tspan>
+      <tspan x="52" dy="0">Independent software developer based in Turkey, building</tspan>
       <tspan x="52" dy="20">since ${CODING_SINCE} across web platforms, local-first desktop apps,</tspan>
       <tspan x="52" dy="20">and automated developer workflows from scratch.</tspan>
     </text>
@@ -751,7 +754,7 @@ function renderCraft() {
     )
     .join("");
 
-  return `${svgHeader(W, H, "What I Build — Core Engineering Disciplines")}
+  return `${svgHeader(W, H, "What I Build — Core Development Areas")}
   <defs>
     <clipPath id="craft-clip"><rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16"/></clipPath>
     <linearGradient id="craft-bg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -770,7 +773,7 @@ function renderCraft() {
       <animate attributeName="x" values="-260;1060" dur="7s" repeatCount="indefinite"/>
     </rect>
     <text x="28" y="30" class="mono" font-size="10.8" font-weight="600" letter-spacing="0.13em" fill="${T.accent}">03 / WHAT I BUILD</text>
-    <text x="${W - 28}" y="30" text-anchor="end" class="mono" font-size="10" letter-spacing="0.11em" fill="${T.textMuted}">CORE ENGINEERING DISCIPLINES</text>
+    <text x="${W - 28}" y="30" text-anchor="end" class="mono" font-size="10" letter-spacing="0.11em" fill="${T.textMuted}">CORE DEVELOPMENT AREAS</text>
     <line x1="28" y1="45" x2="${W - 28}" y2="45" stroke="${T.border}" stroke-width="1"/>
     ${cardMarkup}
   </g>
@@ -992,7 +995,7 @@ function renderStack() {
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" fill="url(#stack-bg)" stroke="${T.border}" stroke-width="1.2"/>
 
   <text x="28" y="30" class="mono" font-size="10.8" font-weight="600" letter-spacing="0.13em" fill="${T.accent}">05 / ARCHITECTURE &amp; STACK</text>
-  <text x="${W - 28}" y="30" text-anchor="end" class="mono" font-size="10" letter-spacing="0.11em" fill="${T.textMuted}">LANGUAGES &amp; ENGINEERING LAYERS</text>
+  <text x="${W - 28}" y="30" text-anchor="end" class="mono" font-size="10" letter-spacing="0.11em" fill="${T.textMuted}">LANGUAGES &amp; DEVELOPMENT LAYERS</text>
   <line x1="28" y1="45" x2="${W - 28}" y2="45" stroke="${T.border}" stroke-width="1"/>
 
   ${colsMarkup}

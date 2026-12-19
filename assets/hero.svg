@@ -74,7 +74,7 @@
 
     <!-- Primary identity block -->
     <line x1="42" y1="88" x2="66" y2="88" stroke="#E0B45A" stroke-width="1.8"/>
-    <text x="77" y="92" class="mono" font-size="10.4" font-weight="600" letter-spacing="0.12em" fill="#E0B45A">01 / AI-AUGMENTED SOFTWARE ENGINEER &amp; BUILDER</text>
+    <text x="77" y="92" class="mono" font-size="10.4" font-weight="600" letter-spacing="0.12em" fill="#E0B45A">01 / AI-AUGMENTED SOFTWARE DEVELOPER &amp; BUILDER</text>
 
     <text x="42" y="152" font-size="52" font-weight="800" letter-spacing="-0.02em" fill="url(#hero-title-grad)">XXXKILICXXX</text>
 
