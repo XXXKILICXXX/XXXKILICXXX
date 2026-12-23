@@ -350,7 +350,7 @@ function renderHero(metrics, avatarDataUri) {
 
     <!-- Primary identity block -->
     <line x1="42" y1="88" x2="66" y2="88" stroke="${T.accent}" stroke-width="1.8"/>
-    <text x="77" y="92" class="mono" font-size="10.4" font-weight="600" letter-spacing="0.12em" fill="${T.accent}">01 / AI-AUGMENTED SOFTWARE DEVELOPER &amp; BUILDER</text>
+    <text x="77" y="92" class="mono" font-size="10.4" font-weight="600" letter-spacing="0.12em" fill="${T.accent}">AI-AUGMENTED SOFTWARE DEVELOPER &amp; BUILDER</text>
 
     <text x="42" y="152" font-size="52" font-weight="800" letter-spacing="-0.02em" fill="url(#hero-title-grad)">${esc(metrics.login)}</text>
 
@@ -681,7 +681,7 @@ function renderAbout() {
       <animate attributeName="x" values="-260;1060" dur="6.8s" repeatCount="indefinite"/>
     </rect>
 
-    <text x="28" y="30" class="mono" font-size="10.8" font-weight="600" letter-spacing="0.13em" fill="${T.accent}">02 / ABOUT &amp; AI WORKFLOW</text>
+    <text x="28" y="30" class="mono" font-size="10.8" font-weight="600" letter-spacing="0.13em" fill="${T.accent}">01 / ABOUT &amp; AI WORKFLOW</text>
     <text x="${W - 28}" y="30" text-anchor="end" class="mono" font-size="10" letter-spacing="0.11em" fill="${T.textMuted}">PROFILE BRIEF · SINCE ${CODING_SINCE}</text>
     <line x1="28" y1="45" x2="${W - 28}" y2="45" stroke="${T.border}" stroke-width="1"/>
 
@@ -815,7 +815,7 @@ function renderCraft() {
     <rect x="-260" y="0" width="220" height="2" fill="url(#craft-sheen)">
       <animate attributeName="x" values="-260;1060" dur="7s" repeatCount="indefinite"/>
     </rect>
-    <text x="28" y="30" class="mono" font-size="10.8" font-weight="600" letter-spacing="0.13em" fill="${T.accent}">03 / WHAT I BUILD</text>
+    <text x="28" y="30" class="mono" font-size="10.8" font-weight="600" letter-spacing="0.13em" fill="${T.accent}">02 / WHAT I BUILD</text>
     <text x="${W - 28}" y="30" text-anchor="end" class="mono" font-size="10" letter-spacing="0.11em" fill="${T.textMuted}">CORE DEVELOPMENT AREAS</text>
     <line x1="28" y1="45" x2="${W - 28}" y2="45" stroke="${T.border}" stroke-width="1"/>
     ${cardMarkup}
@@ -939,7 +939,7 @@ function renderTelemetry(metrics) {
   </defs>
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" fill="url(#tel-bg)" stroke="${T.border}" stroke-width="1.2"/>
 
-  <text x="28" y="30" class="mono" font-size="10.8" font-weight="600" letter-spacing="0.13em" fill="${T.accent}">04 / LIVE TELEMETRY</text>
+  <text x="28" y="30" class="mono" font-size="10.8" font-weight="600" letter-spacing="0.13em" fill="${T.accent}">03 / LIVE TELEMETRY</text>
   <text x="${W - 28}" y="30" text-anchor="end" class="mono" font-size="10" letter-spacing="0.10em" fill="${T.textMuted}">GITHUB GRAPHQL SYNC · ${esc(metrics.syncedAt)}</text>
   <line x1="28" y1="45" x2="${W - 28}" y2="45" stroke="${T.border}" stroke-width="1"/>
 
@@ -1037,7 +1037,7 @@ function renderStack() {
   </defs>
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" fill="url(#stack-bg)" stroke="${T.border}" stroke-width="1.2"/>
 
-  <text x="28" y="30" class="mono" font-size="10.8" font-weight="600" letter-spacing="0.13em" fill="${T.accent}">05 / ARCHITECTURE &amp; STACK</text>
+  <text x="28" y="30" class="mono" font-size="10.8" font-weight="600" letter-spacing="0.13em" fill="${T.accent}">04 / ARCHITECTURE &amp; STACK</text>
   <text x="${W - 28}" y="30" text-anchor="end" class="mono" font-size="10" letter-spacing="0.11em" fill="${T.textMuted}">LANGUAGES &amp; DEVELOPMENT LAYERS</text>
   <line x1="28" y1="45" x2="${W - 28}" y2="45" stroke="${T.border}" stroke-width="1"/>
 
@@ -1092,10 +1092,10 @@ async function main() {
   const outputs = [
     ["hero.svg", renderHero(metrics, avatarDataUri)],
     ["banner.svg", renderBanner(darkBannerJpg, avatarDataUri)],
-    ["dock-01.svg", renderDockTile("02", "ABOUT & AI WORKFLOW ↓")],
-    ["dock-02.svg", renderDockTile("03", "WHAT I BUILD ↓")],
-    ["dock-03.svg", renderDockTile("04", "LIVE TELEMETRY ↓")],
-    ["dock-04.svg", renderDockTile("05", "TECH STACK ↓")],
+    ["dock-01.svg", renderDockTile("01", "ABOUT & AI WORKFLOW ↓")],
+    ["dock-02.svg", renderDockTile("02", "WHAT I BUILD ↓")],
+    ["dock-03.svg", renderDockTile("03", "LIVE TELEMETRY ↓")],
+    ["dock-04.svg", renderDockTile("04", "TECH STACK ↓")],
     ["about.svg", renderAbout()],
     ["craft.svg", renderCraft()],
     ["telemetry.svg", renderTelemetry(metrics)],
