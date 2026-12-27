@@ -6,6 +6,14 @@
 >
 > I actively use modern artificial intelligence tools and agent-based workflows in my daily development process to design cleaner architectures, ship faster, and automate repetitive tasks. Most of my active projects live in private repositories, while this profile highlights my focus areas, live GitHub activity, and technology stack.
 
+
+### Featured Open-Source Projects
+
+| Project | Description |
+| :--- | :--- |
+| [**RepoXRay**](https://github.com/XXXKILICXXX/repoxray) | Zero-dependency WizTree-style token treemap, dependency flow graph, auto .claudeignore/.cursorignore generator & native MCP server (epoxray --mcp). |
+| [**Awesome Antigravity Tools**](https://github.com/XXXKILICXXX/awesome-antigravity-tools) | Curated directory of MCP servers, SKILL.md packs, context-engineering tools & token-saving workflows for Google Antigravity and AI coding agents. |
+
 <a href="#section-about"><img alt="Stationary 3D architectural monolith showcase with atmospheric animations" src="./assets/banner.svg" width="100%"></a>
 
 <p align="center">
